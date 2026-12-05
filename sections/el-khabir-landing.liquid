@@ -1,0 +1,950 @@
+{{ 'el-khabir-landing.css' | asset_url | stylesheet_tag }}
+
+<div class="el-khabir-landing">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="heroSection">
+    <div class="hero-inner">
+
+      <!-- Slim page header (not sticky) -->
+      <header class="hero-header">
+        <div class="hero-header-logo">
+          <img src="{{ 'logo.jpeg' | asset_url }}" alt="El Khabir Academy" width="42" height="42">
+        </div>
+        <a href="#order-form" class="hero-header-cta">اطلب الآن</a>
+      </header>
+
+      <h1>راك حاب تدخل مجال الوساطة العقارية، وتحقق أولى صفقاتك وتبني مستقبلك كرجل أو امرأة أعمال؟</h1>
+      <p class="hero-lead">بصح علابالي راك شاكّ وماراكش داير ثقة في الكتب والدورات... عندك الحق! بصح اعرف باللي قبل 5 سنوات كنت في بلاصتك ومانعرف والو، واليوم راني داير أكثر من <span class="hero-highlight-gold" dir="rtl">100 صفقة عقارية ناجحة</span> في الجزائر — (ودوك تشوف الدليل بعينيك فالفيديو).</p>
+
+      <div class="hero-media-grid">
+        <div class="hero-media-card hero-book-card">
+          <span class="hero-book-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="hero-book-badge-full">الدليل العملي للوساطة العقارية</span>
+            <span class="hero-book-badge-short" aria-hidden="true">دليل الوساطة العقارية</span>
+          </span>
+          <img src="{{ 'book-solo.png' | asset_url }}" alt="كتاب دليل أول صفقة عقارية" width="1058" height="1486" fetchpriority="high">
+          <span class="hero-book-caption">150 صفحة من المعرفة والخبرة العملية</span>
+        </div>
+        <div class="hero-media-card hero-video-card">
+          <div class="hero-video-frame">
+            <video id="heroVideo" class="hero-video" src="https://api-f.streamable.com/api/v1/videos/xvooq2/mp4" width="720" height="1280" preload="metadata" playsinline aria-label="الفيديو التعريفي" poster="https://cdn-cf-east.streamable.com/image/xvooq2.jpg"></video>
+            <div class="hero-video-overlay" aria-hidden="true"></div>
+            <span class="hero-video-pill">شاهد الفيديو التعريفي</span>
+            <button class="hero-video-play" type="button" aria-label="تشغيل الفيديو">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="hero-video-mute" type="button" aria-label="كتم صوت الفيديو" aria-pressed="false">
+              <svg class="hero-video-mute-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg class="hero-video-mute-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-wrap">
+        <a href="#order-form" class="hero-cta" id="heroCta" aria-label="اطلب كتابك الآن">
+          <svg class="hero-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>اطلب كتابك الآن</span>
+        </a>
+      </div>
+
+      <p class="hero-trust">الدفع عند الاستلام | خيارات توصيل إلى ولايتك</p>
+
+    </div>
+  </section>
+
+  <!-- ===== FORM ===== -->
+  <section class="form-section" id="order-form">
+    <div class="container">
+      <h2 class="section-title">احصل على نسختك الآن</h2>
+      <p class="form-subtitle">اختر العرض المناسب لك، وأكمل معلوماتك لإتمام طلبك.</p>
+      <div class="form-card" id="formCard">
+
+        <!-- Form body -->
+        <div id="formBody">
+          <!-- Offer selector -->
+          <div class="field-group">
+            <label>اختيار العرض</label>
+            <div class="pkg-group" id="packageGroup" role="radiogroup" aria-label="اختيار العرض">
+              <div class="pkg-card active" data-pkg="book" role="radio" aria-checked="true" tabindex="0">
+                <span class="pkg-check" aria-hidden="true">✓</span>
+                <div class="pkg-name">باقة الكتاب</div>
+                <div class="pkg-price" data-pkg-price="book">3,900 دج</div>
+              </div>
+              <div class="pkg-card" data-pkg="pro" role="radio" aria-checked="false" tabindex="-1">
+                <span class="pkg-check" aria-hidden="true">✓</span>
+                <div class="pkg-name">باقة الاحتراف</div>
+                <div class="pkg-price" data-pkg-price="pro">4,900 دج</div>
+              </div>
+              <div class="pkg-card" data-pkg="launch" role="radio" aria-checked="false" tabindex="-1">
+                <span class="pkg-check" aria-hidden="true">✓</span>
+                <div class="pkg-name">باقة الانطلاق العقاري</div>
+                <div class="pkg-price" data-pkg-price="launch">5,900 دج</div>
+              </div>
+            </div>
+            <div class="field-error" id="packageError">يرجى اختيار عرضك</div>
+            <div class="price-unavailable" id="priceUnavailable" role="status" aria-live="polite" style="display:none;">لم يتم تحديد سعر هذا العرض بعد</div>
+          </div>
+
+          <!-- Full name -->
+          <div class="field-group">
+            <label for="fullName">الاسم الكامل</label>
+            <div class="input-wrap">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg></span>
+              <input type="text" id="fullName" placeholder="مثال: أحمد بن علي" autocomplete="name">
+            </div>
+            <div class="field-error" id="nameError">يرجى إدخال الاسم الكامل</div>
+          </div>
+
+          <!-- Phone -->
+          <div class="field-group">
+            <label for="phone">رقم الهاتف</label>
+            <div class="input-wrap">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg></span>
+              <input type="tel" id="phone" placeholder="مثال: 0555123456" autocomplete="tel">
+            </div>
+            <div class="field-error" id="phoneError">يرجى إدخال رقم هاتف جزائري صحيح (05/06/07 — 10 أرقام)</div>
+          </div>
+
+          <!-- Wilaya -->
+          <div class="field-group">
+            <label for="wilaya">الولاية</label>
+            <div class="input-wrap">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg></span>
+              <div class="custom-select" id="customWilaya">
+                <div class="select-trigger" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-trigger-text placeholder">اختر الولاية</span>
+                  <span class="select-arrow"><svg width="12" height="8" viewBox="0 0 12 8">
+                      <path d="M1 1l5 5 5-5" stroke="#c9a227" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                    </svg></span>
+                </div>
+                <ul class="select-options" role="listbox"></ul>
+              </div>
+              <select id="wilaya" style="display:none" aria-hidden="true">
+                <option value="">اختر الولاية</option>
+              </select>
+            </div>
+            <div class="field-error" id="wilayaError">يرجى اختيار الولاية</div>
+          </div>
+
+          <!-- Commune -->
+          <div class="field-group">
+            <label for="commune">البلدية</label>
+            <div class="input-wrap">
+              <span class="icon"><svg viewBox="0 0 24 24">
+                  <rect x="4" y="2" width="16" height="20" rx="1" />
+                  <line x1="9" y1="6" x2="15" y2="6" />
+                  <line x1="9" y1="10" x2="15" y2="10" />
+                  <line x1="9" y1="14" x2="15" y2="14" />
+                </svg></span>
+              <div class="custom-select disabled" id="customCommune">
+                <div class="select-trigger" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-trigger-text placeholder">اختر البلدية</span>
+                  <span class="select-arrow"><svg width="12" height="8" viewBox="0 0 12 8">
+                      <path d="M1 1l5 5 5-5" stroke="#c9a227" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                    </svg></span>
+                </div>
+                <ul class="select-options" role="listbox"></ul>
+              </div>
+              <select id="commune" style="display:none" aria-hidden="true" disabled>
+                <option value="">اختر البلدية</option>
+              </select>
+            </div>
+            <div class="field-error" id="communeError">يرجى اختيار البلدية</div>
+          </div>
+
+          <!-- Delivery type -->
+          <div class="field-group">
+            <label>نوع التوصيل</label>
+            <div class="delivery-toggle" id="deliveryToggle">
+              <div class="delivery-card" data-value="desk">
+                <span class="d-icon"><svg viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <line x1="7" y1="8" x2="7" y2="14" />
+                    <line x1="12" y1="8" x2="12" y2="14" />
+                    <line x1="17" y1="8" x2="17" y2="14" />
+                    <line x1="2" y1="16" x2="22" y2="16" />
+                  </svg></span>
+                <span class="d-title">توصيل إلى المكتب</span>
+                <span class="d-sub">Stop Desk</span>
+              </div>
+              <div class="delivery-card" data-value="home">
+                <span class="d-icon"><svg viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg></span>
+                <span class="d-title">توصيل إلى المنزل</span>
+                <span class="d-sub">Home Delivery</span>
+              </div>
+            </div>
+            <div class="field-error" id="deliveryError">يرجى اختيار نوع التوصيل</div>
+          </div>
+
+          <!-- Pricing summary -->
+          <div class="pricing-summary" id="pricingSummary" style="display:none;">
+            <div class="row">
+              <span>العرض المختار</span>
+              <span id="summaryOffer">—</span>
+            </div>
+            <div class="row">
+              <span>المنتج</span>
+              <span id="summaryProduct">—</span>
+            </div>
+            <div class="row">
+              <span>التوصيل</span>
+              <span id="summaryDelivery" style="color:var(--gold);font-weight:700;">—</span>
+            </div>
+            <div class="row total">
+              <span>المجموع</span>
+              <span id="summaryTotal">—</span>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button class="submit-btn" id="submitBtn" disabled>
+            تأكيد طلبي الآن <span id="btnTotal"></span>
+          </button>
+          <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:10px;">
+            الدفع عند الاستلام — توصيل خلال 3–7 أيام عمل
+          </p>
+        </div>
+
+        <!-- Success message -->
+        <div class="success-msg" id="successMsg">
+          <span class="check-icon">✅</span>
+          <h3>تم تأكيد طلبك بنجاح!</h3>
+          <p>سيتم الاتصال بك قريباً على الرقم المدخل لتأكيد العنوان والتوصيل.</p>
+          <p style="margin-top:8px;font-size:13px;color:var(--gold);font-weight:700;">شكراً لثقتك في أكاديمية الخبير 🏅
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTINUOUS SALES SECTION ===== -->
+  <section class="continuous-section">
+
+    <div class="bg-particles">
+      <span
+        style="left:5%;top:12%;width:2px;height:2px;opacity:0.35;animation:gentleFloat 7s ease-in-out infinite 0s"></span>
+      <span
+        style="left:18%;top:6%;width:3px;height:3px;opacity:0.2;animation:gentleFloat 9s ease-in-out infinite 1s"></span>
+      <span
+        style="left:30%;top:20%;width:1.5px;height:1.5px;opacity:0.3;animation:gentleFloat 6s ease-in-out infinite 2s"></span>
+      <span
+        style="left:48%;top:8%;width:2.5px;height:2.5px;opacity:0.25;animation:gentleFloat 8s ease-in-out infinite 0.5s"></span>
+      <span
+        style="left:65%;top:15%;width:2px;height:2px;opacity:0.2;animation:gentleFloat 7s ease-in-out infinite 1.5s"></span>
+      <span
+        style="left:78%;top:5%;width:3px;height:3px;opacity:0.15;animation:gentleFloat 9s ease-in-out infinite 3s"></span>
+      <span
+        style="left:92%;top:18%;width:1.5px;height:1.5px;opacity:0.25;animation:gentleFloat 6s ease-in-out infinite 0.8s"></span>
+      <span
+        style="left:12%;top:35%;width:2px;height:2px;opacity:0.15;animation:gentleFloat 8s ease-in-out infinite 2.5s"></span>
+      <span
+        style="left:55%;top:40%;width:1.5px;height:1.5px;opacity:0.2;animation:gentleFloat 7s ease-in-out infinite 1.2s"></span>
+      <span
+        style="left:85%;top:30%;width:2px;height:2px;opacity:0.18;animation:gentleFloat 9s ease-in-out infinite 0.3s"></span>
+    </div>
+
+    <!-- ===== JOURNEY SECTION ===== -->
+    <section class="journey-section" id="journeySection" aria-labelledby="journeyTitle">
+      <div class="journey-container">
+
+        <!-- Part 1 — Intro -->
+        <div class="journey-intro reveal">
+          <h2 class="journey-title" id="journeyTitle">أكثر من مجرد كتاب... إنها بداية مسارك في عالم العقارات.</h2>
+          <span class="journey-line" aria-hidden="true"></span>
+          <p class="journey-subtitle">«لم نضع بين يديك مجرد معلومات نظرية، بل جمعنا لك المعرفة والتكوين التطبيقي وإمكانية التعاون في التسويق العقاري ضمن منظومة تعليمية واحدة.»</p>
+        </div>
+
+        <!-- Part 2 — Stage cards -->
+        <ol class="journey-cards">
+          <li class="journey-card reveal">
+            <div class="journey-card-top">
+              <span class="journey-num">01</span>
+              <span class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+            </div>
+            <span class="journey-label">المعرفة</span>
+            <span class="journey-badge">مشترك بين الباقات</span>
+            <h3 class="journey-card-title">كتاب دليل أول صفقة عقارية</h3>
+            <p class="journey-card-text">كتاب مطبوع من 150 صفحة، يلخص 5 سنوات من الخبرة ويقدم خطوات عملية لدخول مجال الوساطة العقارية.</p>
+          </li>
+
+          <li class="journey-card reveal">
+            <div class="journey-card-top">
+              <span class="journey-num">02</span>
+              <span class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+              </span>
+            </div>
+            <span class="journey-label">التكوين التطبيقي</span>
+            <span class="journey-badge">باقة الاحتراف والانطلاق</span>
+            <h3 class="journey-card-title">دورة تدريبية مسجلة</h3>
+            <p class="journey-card-text">فيديوهات تطبيقية عبر Telegram، مع إمكانية الرجوع إلى الدروس ومشاهدتها.</p>
+          </li>
+
+          <li class="journey-card reveal">
+            <div class="journey-card-top">
+              <span class="journey-num">03</span>
+              <span class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+              </span>
+            </div>
+            <span class="journey-label">الانطلاق والتعاون</span>
+            <span class="journey-badge">باقة الانطلاق العقاري</span>
+            <h3 class="journey-card-title">فرصة التعاون العقاري</h3>
+            <p class="journey-card-text">إمكانية الحصول على عقارات جاهزة للتسويق، والتعاون في تسويقها والاستفادة من العمولة وفق شروط التعاون.</p>
+          </li>
+        </ol>
+
+        <!-- Part 3 — Divider marketing statement -->
+        <div class="journey-divider reveal">
+          <p class="journey-divider-main">«المعرفة تمنحك البداية... والتطبيق يفتح أمامك آفاقاً جديدة.»</p>
+          <p class="journey-divider-sub">«اختر المستوى الذي يناسب طموحك، وابدأ رحلتك مع أكاديمية الخبير.»</p>
+        </div>
+
+        <!-- Part 4 — Trust strip -->
+        <ul class="journey-trust reveal">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v4c0 1.66 2.69 3 6 3s6-1.34 6-3v-4"/><path d="M22 10v6"/></svg>
+            <span>محتوى تعليمي متخصص</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+            <span>إمكانية متابعة الدروس المسجلة</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+            <span>توصيل إلى مختلف الولايات الجزائرية</span>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- Block 3 — Audience Targeting -->
+    <div class="block block-audience">
+      <div class="block-inner">
+        <h2 class="reveal">لمن يبحث عن النجاح في مجال العقار</h2>
+        <p class="au-sub">اكتشف كيف يمكن لهذا البرنامج أن يغيّر مسارك المهني</p>
+
+        <div class="au-tabs">
+          <button class="au-tab active" data-tab="0"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg></span> وسطاء عقاريين</button>
+          <button class="au-tab" data-tab="1"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg></span> موظفين</button>
+          <button class="au-tab" data-tab="2"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg></span> مستثمرين</button>
+          <button class="au-tab" data-tab="3"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg></span> خريجين جامعيين</button>
+        </div>
+
+        <div class="au-panels">
+          <div class="au-panel active" data-panel="0">
+            <ul>
+              <li>تضيع عليك الصفقات في آخر لحظة</li>
+              <li>تخاف من الوثائق غير القانونية</li>
+              <li>لا تعرف كيف تحمي عمولتك</li>
+              <li>تجد صعوبة في إيجاد مشترين جادين</li>
+              <li>لا تعرف كيف تتم إجراءات البيع عند الموثق</li>
+            </ul>
+          </div>
+          <div class="au-panel" data-panel="1">
+            <ul>
+              <li>راتبك لا يكفي</li>
+              <li>تبحث عن دخل إضافي دون ترك وظيفتك</li>
+              <li>تريد دخول مجال العقار لكن لا تعرف من أين تبدأ</li>
+              <li>تخاف من خسارة أموالك بسبب قلة الخبرة</li>
+              <li>تريد مشروعًا محترمًا ومستقلًا يمنحك دخلاً مرنًا بثقة ودون أخطاء</li>
+            </ul>
+          </div>
+          <div class="au-panel" data-panel="2">
+            <ul>
+              <li>تخاف من شراء عقار فيه مشاكل قانونية</li>
+              <li>لا تعرف كيف تقيّم العقار قبل الشراء</li>
+              <li>تريد التفاوض باحتراف</li>
+              <li>تبحث عن طرق لزيادة أرباحك وتقليل المخاطر</li>
+            </ul>
+          </div>
+          <div class="au-panel" data-panel="3">
+            <ul>
+              <li>لا توجد فرص عمل مناسبة</li>
+              <li>تريد تعلم مهنة مطلوبة</li>
+              <li>تبحث عن مصدر دخل دون رأس مال كبير</li>
+              <li>تريد اكتساب مهارة عملية تحقق لك دخلاً</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="au-solution reveal">
+          <div class="au-solution-layout">
+            <div class="au-solution-text">
+              <h3>لهذا ألّفنا كتاب أول صفقة عقارية</h3>
+              <p class="au-solution-intro">دليل عملي يساعدك على فهم مجال الوساطة العقارية في الجزائر والتعرف على أهم خطوات العمل فيه.</p>
+              <p class="au-solution-subhead">ماذا ستتعلم من هذا الكتاب؟</p>
+              <ul class="au-solution-benefits">
+                <li>
+                  <span class="au-benefit-title">كيف تبدأ في مجال الوساطة العقارية؟</span>
+                  <span class="au-benefit-desc">فهم طبيعة السوق العقاري، مهام الوسيط والأدوات اللازمة للانطلاق.</span>
+                </li>
+                <li>
+                  <span class="au-benefit-title">كيف تجد العقار المناسب؟</span>
+                  <span class="au-benefit-desc">التعرف على أنواع العقارات واستراتيجيات البحث والوصول إلى الفرص العقارية.</span>
+                </li>
+                <li>
+                  <span class="au-benefit-title">كيف تقيّم العقار؟</span>
+                  <span class="au-benefit-desc">فهم أهمية الموقع والسعر والعرض والطلب عند تقييم العقارات.</span>
+                </li>
+                <li>
+                  <span class="au-benefit-title">كيف تفهم الجانب القانوني؟</span>
+                  <span class="au-benefit-desc">التعرف على العقود العقارية والموثق والحيازة ومسح الأراضي والجوانب القانونية المرتبطة بالمعاملات.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="au-solution-book">
+              <img src="{{ 'book-solo.png' | asset_url }}" alt="كتاب دليل أول صفقة عقارية" loading="lazy" width="1058" height="1486">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block — Testimonials -->
+    <div class="block block-testimonials">
+      <div class="block-inner">
+        <h2 class="reveal">ماذا يقول عملاؤنا الحقيقيون؟</h2>
+        <div class="testimonials-wrap reveal">
+          <div class="testimonials-track" id="testimonialsTrack">
+            <div class="testimonial-card"><img src="{{ 'testimonial-1.jpg' | asset_url }}" alt="شهادة عميل ١" loading="lazy"></div>
+            <div class="testimonial-card"><img src="{{ 'testimonial-2.jpg' | asset_url }}" alt="شهادة عميل ٢" loading="lazy"></div>
+            <div class="testimonial-card"><img src="{{ 'testimonial-3.jpg' | asset_url }}" alt="شهادة عميل ٣" loading="lazy"></div>
+            <div class="testimonial-card"><img src="{{ 'testimonial-4.jpg' | asset_url }}" alt="شهادة عميل ٤" loading="lazy"></div>
+            <div class="testimonial-card"><img src="{{ 'testimonial-5.jpg' | asset_url }}" alt="شهادة عميل ٥" loading="lazy"></div>
+            <div class="testimonial-card"><img src="{{ 'testimonial-6.jpg' | asset_url }}" alt="شهادة عميل ٦" loading="lazy"></div>
+            <div class="testimonial-card"><img src="{{ 'testimonial-7.jpg' | asset_url }}" alt="شهادة عميل ٧" loading="lazy"></div>
+          </div>
+          <button class="t-arrow t-arrow--left" id="tArrowLeft" aria-label="السابق">‹</button>
+          <button class="t-arrow t-arrow--right" id="tArrowRight" aria-label="التالي">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 4 — Feature Cards -->
+    <div class="block block-features">
+      <div class="block-inner">
+        <h2 class="reveal">لماذا هذا المنتج مختلف؟</h2>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="f-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2 L15 9 L22 9 L16 14 L18 21 L12 17 L6 21 L8 14 L2 9 L9 9 Z" />
+              </svg>
+            </div>
+            <h3>دليل قانوني كامل</h3>
+            <p>كل ما تحتاج فهمه عن القانون العقاري في الجزائر</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="f-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
+                <path d="M14 2v6h6" />
+                <path d="M12 18v-4" />
+                <path d="M12 10v.01" />
+              </svg>
+            </div>
+            <h3>نماذج ووثائق</h3>
+            <p>عقود واتفاقات حقيقية محلّلة خطوة بخطوة</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="f-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <h3>خريطة الطريق</h3>
+            <p>خطة واضحة من البحث إلى التملك بدون أخطاء</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="f-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>استشارة مباشرة</h3>
+            <p>فريق من الخبراء يجيب عن أسئلتك شخصياً</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PACKAGES SECTION ===== -->
+    <section class="plans-section" id="packagesSection" aria-labelledby="plansTitle">
+      <div class="plans-container">
+        <div class="plans-head reveal">
+          <span class="plans-eyebrow">EL KHABIR ACADEMY</span>
+          <h2 class="plans-title" id="plansTitle">اختر باقتك... وابدأ رحلتك في عالم العقارات</h2>
+          <span class="plans-line" aria-hidden="true"></span>
+          <p class="plans-intro">ثلاثة مستويات مختلفة، صُممت لتناسب أهدافك؛ من اكتساب المعرفة الأساسية إلى التكوين التطبيقي وفرص التعاون العقاري.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plans-card reveal">
+            <div class="plans-media">
+              <img src="{{ 'book-solo.png' | asset_url }}" alt="كتاب دليل أول صفقة عقارية" loading="lazy" width="1058" height="1486">
+            </div>
+            <div class="plans-card-top">
+              <span class="plans-label">01 — باقة الكتاب</span>
+            </div>
+            <div class="plans-price" data-pkg-price="book">3,900 دج</div>
+            <ul class="plans-features">
+              <li>كتاب مطبوع من 150 صفحة.</li>
+              <li>خلاصة 5 سنوات من الخبرة.</li>
+              <li>خطوات عملية لدخول مجال الوساطة العقارية.</li>
+            </ul>
+            <p class="plans-note">التوصيل يحسب حسب الولاية</p>
+            <button type="button" class="plans-btn js-select-package" data-pkg="book">اختر هذه الباقة</button>
+          </article>
+
+          <article class="plans-card reveal">
+            <div class="plans-media">
+              <span class="plans-media-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+              </span>
+            </div>
+            <div class="plans-card-top">
+              <span class="plans-label">02 — باقة الاحتراف</span>
+              <span class="plans-sublabel">تكوين تطبيقي</span>
+            </div>
+            <div class="plans-price" data-pkg-price="pro">4,900 دج</div>
+            <ul class="plans-features">
+              <li>كتاب دليل أول صفقة عقارية.</li>
+              <li>دورة مسجلة عبر Telegram.</li>
+              <li>فيديوهات تطبيقية لشرح العمل في الوساطة العقارية.</li>
+              <li>إمكانية الرجوع إلى الدروس ومشاهدتها.</li>
+            </ul>
+            <p class="plans-note">التوصيل يحسب حسب الولاية</p>
+            <button type="button" class="plans-btn js-select-package" data-pkg="pro">اختر هذه الباقة</button>
+          </article>
+
+          <article class="plans-card plans-card--featured reveal">
+            <span class="plans-card-badge">الأكثر شمولاً</span>
+            <div class="plans-media">
+              <span class="plans-media-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><circle cx="10" cy="14" r="1.8"/><path d="M11.3 15.3 15.5 19.5"/><path d="M14 18l1.2-1.2 1.3 1.3"/></svg>
+              </span>
+            </div>
+            <div class="plans-card-top">
+              <span class="plans-label">03 — باقة الانطلاق العقاري</span>
+            </div>
+            <div class="plans-price" data-pkg-price="launch">5,900 دج</div>
+            <ul class="plans-features">
+              <li>الكتاب المطبوع نفسه.</li>
+              <li>الدورة المسجلة عبر Telegram.</li>
+              <li>توفير عقارات جاهزة للتسويق.</li>
+              <li>إمكانية التعاون معك في تسويق العقارات.</li>
+              <li>الاستفادة من العمولة عند إتمام الصفقة وفق شروط التعاون.</li>
+            </ul>
+            <p class="plans-note">التوصيل يحسب حسب الولاية</p>
+            <button type="button" class="plans-btn js-select-package" data-pkg="launch">اختر هذه الباقة</button>
+          </article>
+        </div>
+
+        <p class="plans-foot reveal">جميع الباقات تتضمن الكتاب نفسه، وتختلف في المزايا الإضافية.</p>
+      </div>
+    </section>
+
+    <!-- Block 3 — Book Contents -->
+    <div class="block block-book-contents">
+      <div class="block-inner reveal">
+        <h2 class="book-contents-title">ماذا ستجد داخل كتاب أول صفقة عقارية؟</h2>
+        <div class="book-contents-grid">
+          <div class="book-contents-card">
+            <div class="book-contents-num">1</div>
+            <h3>المحور الأول: التجهيز والانطلاق</h3>
+            <p>التعرف على مجال الوساطة العقارية في الجزائر، ومهام الوسيط، والعاملين في المجال، والأدوات والمعدات الأساسية للبدء.</p>
+          </div>
+          <div class="book-contents-card">
+            <div class="book-contents-num">2</div>
+            <h3>المحور الثاني: كيفية إيجاد عقار مناسب</h3>
+            <p>التعرف على أنواع العقارات في الجزائر، واستراتيجيات البحث عن العقارات المناسبة، وطرق تقييم العقار من حيث الموقع والسعر والعرض والطلب.</p>
+          </div>
+          <div class="book-contents-card">
+            <div class="book-contents-num">3</div>
+            <h3>المحور الثالث: الجانب القانوني لحماية نفسك والزبون</h3>
+            <p>التعرف على العقود العقارية، والموثق، والحيازة العقارية، ومسح الأراضي العام، وغيرها من الجوانب القانونية المرتبطة بالمعاملات العقارية.</p>
+          </div>
+        </div>
+        <!-- OPTIONAL: add real photos of book pages/table of contents here later -->
+      </div>
+    </div>
+
+    <!-- ===== Support after joining ===== -->
+    <section class="ekb-support" aria-labelledby="ekbSupportTitle">
+      <div class="ekb-support-inner">
+        <div class="ekb-support-visual">
+          <div class="ekb-support-stage">
+            <div class="ekb-support-phone-wrap ekb-support-reveal" aria-hidden="true">
+              <span class="ekb-support-float ekb-support-float--glow"></span>
+              <div class="ekb-support-phone">
+                <span class="ekb-support-phone-notch"></span>
+                <div class="ekb-support-phone-screen">
+                  <div class="ekb-support-chat">
+                    <div class="ekb-support-chat-header">
+                      <svg class="ekb-support-chat-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+                      <span class="ekb-support-chat-avatar">
+                        <img src="{{ 'logo.jpeg' | asset_url }}" alt="" width="30" height="30" loading="lazy">
+                      </span>
+                      <span class="ekb-support-chat-id">
+                        <span class="ekb-support-chat-name">مجتمع أكاديمية الخبير</span>
+                        <span class="ekb-support-chat-sub">مجموعة</span>
+                      </span>
+                    </div>
+                    <div class="ekb-support-chat-body">
+                      <div class="ekb-support-msg ekb-support-msg--academy">
+                        <span class="ekb-support-msg-sender">الأكاديمية</span>
+                        <p class="ekb-support-msg-text">مرحبًا بكم في مجتمع أكاديمية الخبير 👋 هنا تجدون مساحة لطرح الأسئلة ومتابعة المستجدات.</p>
+                      </div>
+                      <div class="ekb-support-msg ekb-support-msg--member">
+                        <span class="ekb-support-msg-sender">عضو</span>
+                        <p class="ekb-support-msg-text">كيف أبدأ أول معاينة لعقار مع عميل؟</p>
+                      </div>
+                      <div class="ekb-support-msg ekb-support-msg--academy">
+                        <span class="ekb-support-msg-sender">الأكاديمية</span>
+                        <p class="ekb-support-msg-text">ابدأ بتجهيز معلومات العقار كاملة، ثم حدّد موعدًا مناسبًا مع العميل، وركّز على عرض العقار بصدق ووضوح.</p>
+                      </div>
+                    </div>
+                    <div class="ekb-support-chat-input">
+                      <span class="ekb-support-chat-placeholder">اكتب رسالة…</span>
+                      <span class="ekb-support-chat-send">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="ekb-support-float ekb-support-float--msg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <span class="ekb-support-float ekb-support-float--bell">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              </span>
+              <span class="ekb-support-float ekb-support-float--q" aria-hidden="true">?</span>
+            </div>
+            <p class="ekb-support-caption">* المحادثة المعروضة نموذج توضيحي وليست محادثة حقيقية لأعضاء.</p>
+            <p class="ekb-support-sr">نموذج توضيحي لواجهة دردشة مجتمع الأكاديمية على هاتف؛ المحادثة المعروضة ليست حقيقية.</p>
+          </div>
+        </div>
+        <div class="ekb-support-content ekb-support-reveal">
+          <div class="ekb-support-kicker">
+            <span class="ekb-support-eyebrow">TELEGRAM COMMUNITY</span>
+            <span class="ekb-support-label">ميزة إضافية مع الطلب</span>
+          </div>
+          <h2 class="ekb-support-title" id="ekbSupportTitle">لست وحدك في رحلتك العقارية.</h2>
+          <p class="ekb-support-lead">انضم إلى مجتمع أكاديمية الخبير عبر Telegram، واستفد من مساحة للتواصل وطرح استفساراتك والحصول على إجابات ومتابعة المستجدات المتعلقة بالمجال العقاري.</p>
+          <ol class="ekb-support-benefits">
+            <li class="ekb-support-benefit">
+              <span class="ekb-support-benefit-num">01</span>
+              <span class="ekb-support-benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.6 9.1a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.6"/><path d="M12 16.8h.01"/></svg>
+              </span>
+              <span class="ekb-support-benefit-body">
+                <span class="ekb-support-benefit-title">مساحة لطرح استفساراتك</span>
+                <span class="ekb-support-benefit-text">اطرح أسئلتك المتعلقة بالوساطة العقارية.</span>
+              </span>
+            </li>
+            <li class="ekb-support-benefit">
+              <span class="ekb-support-benefit-num">02</span>
+              <span class="ekb-support-benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.3 2.3 4.7-5"/></svg>
+              </span>
+              <span class="ekb-support-benefit-body">
+                <span class="ekb-support-benefit-title">إجابات ومتابعة</span>
+                <span class="ekb-support-benefit-text">استفد من الإجابات والتوجيهات المتعلقة بتساؤلاتك.</span>
+              </span>
+            </li>
+            <li class="ekb-support-benefit">
+              <span class="ekb-support-benefit-num">03</span>
+              <span class="ekb-support-benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              </span>
+              <span class="ekb-support-benefit-body">
+                <span class="ekb-support-benefit-title">متابعة المستجدات</span>
+                <span class="ekb-support-benefit-text">ابقَ على اطلاع بالمستجدات والتحديثات العقارية.</span>
+              </span>
+            </li>
+          </ol>
+          <p class="ekb-support-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>هذه الميزة مشمولة مع طلبك — دون تكلفة إضافية</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+<!-- ===== Discover the World of Real Estate Brokerage =====
+     لاستبدال الرسم بصورة حقيقية: ارفع الصورة إلى Shopify (Content > Files)
+     ثم استبدل عنصر <svg> أدناه بـ <img class="ekb-disc-sky-img" src="..." alt="" loading="lazy" /> -->
+<section class="ekb-disc" aria-labelledby="ekbDiscTitle">
+  <div class="ekb-disc-intro">
+    <span class="ekb-disc-sky" aria-hidden="true">
+      <svg class="ekb-disc-sky-svg" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false" role="presentation">
+        <defs>
+          <linearGradient id="ekbDiscSkyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0B0906"/>
+            <stop offset="0.55" stop-color="#100C07"/>
+            <stop offset="1" stop-color="#0B0906"/>
+          </linearGradient>
+          <linearGradient id="ekbDiscBuildGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1B1409"/>
+            <stop offset="1" stop-color="#0C0905"/>
+          </linearGradient>
+          <radialGradient id="ekbDiscSkyGlow" cx="0.74" cy="0.3" r="0.62">
+            <stop offset="0" stop-color="#D6B45F" stop-opacity="0.20"/>
+            <stop offset="0.6" stop-color="#D6B45F" stop-opacity="0.05"/>
+            <stop offset="1" stop-color="#D6B45F" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="560" fill="url(#ekbDiscSkyGrad)"/>
+        <rect width="1440" height="560" fill="url(#ekbDiscSkyGlow)"/>
+        <g fill="url(#ekbDiscBuildGrad)">
+          <rect x="0" y="430" width="120" height="130"/>
+          <rect x="110" y="380" width="70" height="180"/>
+          <rect x="175" y="450" width="100" height="110"/>
+          <rect x="265" y="360" width="55" height="200"/>
+          <rect x="315" y="420" width="95" height="140"/>
+          <rect x="400" y="300" width="80" height="260"/>
+          <rect x="470" y="440" width="120" height="120"/>
+          <rect x="585" y="390" width="65" height="170"/>
+          <rect x="645" y="460" width="110" height="100"/>
+          <rect x="750" y="340" width="70" height="220"/>
+          <rect x="815" y="425" width="90" height="135"/>
+          <rect x="900" y="380" width="60" height="180"/>
+          <rect x="955" y="455" width="120" height="105"/>
+          <rect x="1070" y="330" width="75" height="230"/>
+          <rect x="1140" y="420" width="95" height="140"/>
+          <rect x="1230" y="370" width="60" height="190"/>
+          <rect x="1285" y="450" width="105" height="110"/>
+          <rect x="1385" y="400" width="55" height="160"/>
+        </g>
+        <g fill="#D6B45F">
+          <rect x="414" y="316" width="4" height="5" opacity="0.5"/>
+          <rect x="430" y="316" width="4" height="5" opacity="0.28"/>
+          <rect x="446" y="316" width="4" height="5" opacity="0.4"/>
+          <rect x="414" y="334" width="4" height="5" opacity="0.24"/>
+          <rect x="446" y="334" width="4" height="5" opacity="0.45"/>
+          <rect x="764" y="356" width="4" height="5" opacity="0.42"/>
+          <rect x="780" y="356" width="4" height="5" opacity="0.22"/>
+          <rect x="796" y="356" width="4" height="5" opacity="0.36"/>
+          <rect x="764" y="376" width="4" height="5" opacity="0.2"/>
+          <rect x="796" y="376" width="4" height="5" opacity="0.4"/>
+          <rect x="1086" y="348" width="4" height="5" opacity="0.46"/>
+          <rect x="1102" y="348" width="4" height="5" opacity="0.24"/>
+          <rect x="1086" y="366" width="4" height="5" opacity="0.22"/>
+          <rect x="1102" y="366" width="4" height="5" opacity="0.4"/>
+        </g>
+        <g stroke="#D6B45F" stroke-width="1.5" opacity="0.35">
+          <line x1="440" y1="300" x2="440" y2="272"/>
+          <line x1="780" y1="340" x2="780" y2="312"/>
+          <line x1="1102" y1="330" x2="1102" y2="302"/>
+        </g>
+      </svg>
+    </span>
+    <span class="ekb-disc-glow" aria-hidden="true"></span>
+    <span class="ekb-disc-overlay" aria-hidden="true"></span>
+    <div class="ekb-disc-inner">
+      <span class="ekb-disc-eyebrow ekb-disc-reveal">EL KHABIR ACADEMY</span>
+      <h2 class="ekb-disc-title ekb-disc-reveal" id="ekbDiscTitle">كل صفقة عقارية ناجحة تبدأ بخطوات مدروسة.</h2>
+      <p class="ekb-disc-sub ekb-disc-reveal">اكتشف عالم الوساطة العقارية، وتعرّف على المراحل التي يمر بها الوسيط من البحث عن العقار إلى إتمام الصفقة.</p>
+      <div class="ekb-disc-pillars">
+        <div class="ekb-disc-pillar ekb-disc-reveal">
+          <svg class="ekb-disc-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6l8-3 8 3v15"/><path d="M9 21v-5h6v5"/><path d="M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01"/></svg>
+          <span class="ekb-disc-pillar-word">العقارات</span>
+          <span class="ekb-disc-pillar-cap">اكتشاف الفرص</span>
+        </div>
+        <div class="ekb-disc-pillar ekb-disc-reveal">
+          <svg class="ekb-disc-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="ekb-disc-pillar-word">العملاء</span>
+          <span class="ekb-disc-pillar-cap">بناء العلاقات</span>
+        </div>
+        <div class="ekb-disc-pillar ekb-disc-reveal">
+          <svg class="ekb-disc-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l3-3 4 4"/><path d="M21 13l-3 3-4-4"/><path d="M7 8l3-3a2 2 0 0 1 2.8 0l4.4 4.4"/><path d="M11 17l2.5 2.5a2 2 0 0 0 2.8-2.8L13 13"/></svg>
+          <span class="ekb-disc-pillar-word">التفاوض</span>
+          <span class="ekb-disc-pillar-cap">صناعة الاتفاق</span>
+        </div>
+        <div class="ekb-disc-pillar ekb-disc-reveal">
+          <svg class="ekb-disc-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          <span class="ekb-disc-pillar-word">الصفقات</span>
+          <span class="ekb-disc-pillar-cap">إتمام المعاملة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ekb-disc-journey">
+    <div class="ekb-disc-inner">
+      <div class="ekb-disc-journey-head ekb-disc-reveal">
+        <span class="ekb-disc-label">REAL ESTATE DEAL JOURNEY</span>
+        <span class="ekb-disc-pill">5 مراحل</span>
+      </div>
+      <h3 class="ekb-disc-journey-title ekb-disc-reveal">رحلة صفقة عقارية من البداية إلى النهاية</h3>
+      <p class="ekb-disc-journey-intro ekb-disc-reveal">هل تعرف ماذا يحدث خلف كل صفقة عقارية ناجحة؟ اكتشف المراحل الأساسية لعمل الوسيط العقاري.</p>
+      <div class="ekb-disc-timeline ekb-disc-reveal">
+        <div class="ekb-disc-track" role="tablist" aria-label="مراحل الصفقة العقارية">
+          <div class="ekb-disc-progress" aria-hidden="true"><span class="ekb-disc-progress-fill"></span></div>
+          <div class="ekb-disc-stage" role="presentation">
+            <button type="button" class="ekb-disc-node" id="ekbDiscTab1" role="tab" aria-selected="true" aria-controls="ekbDiscPanel" tabindex="0" aria-label="المرحلة 01 — البحث عن العقار">01</button>
+          </div>
+          <div class="ekb-disc-stage" role="presentation">
+            <button type="button" class="ekb-disc-node" id="ekbDiscTab2" role="tab" aria-selected="false" aria-controls="ekbDiscPanel" tabindex="-1" aria-label="المرحلة 02 — تقييم العقار وتحديد السعر">02</button>
+          </div>
+          <div class="ekb-disc-stage" role="presentation">
+            <button type="button" class="ekb-disc-node" id="ekbDiscTab3" role="tab" aria-selected="false" aria-controls="ekbDiscPanel" tabindex="-1" aria-label="المرحلة 03 — استقبال العملاء والمعاينة">03</button>
+          </div>
+          <div class="ekb-disc-stage" role="presentation">
+            <button type="button" class="ekb-disc-node" id="ekbDiscTab4" role="tab" aria-selected="false" aria-controls="ekbDiscPanel" tabindex="-1" aria-label="المرحلة 04 — التفاوض">04</button>
+          </div>
+          <div class="ekb-disc-stage" role="presentation">
+            <button type="button" class="ekb-disc-node" id="ekbDiscTab5" role="tab" aria-selected="false" aria-controls="ekbDiscPanel" tabindex="-1" aria-label="المرحلة 05 — إتمام الصفقة">05</button>
+          </div>
+        </div>
+        <div class="ekb-disc-panel" id="ekbDiscPanel" role="tabpanel" aria-live="polite" aria-labelledby="ekbDiscTab1" tabindex="0">
+          <div class="ekb-disc-panel-meta">
+            <span class="ekb-disc-panel-label">المرحلة 01</span>
+            <span class="ekb-disc-panel-count">من 5 مراحل</span>
+          </div>
+          <h4 class="ekb-disc-panel-title">البحث عن العقار</h4>
+          <p class="ekb-disc-panel-desc">كل صفقة ناجحة تبدأ بالعقار المناسب. هنا يبدأ الوسيط رحلة البحث والتحقق.</p>
+          <p class="ekb-disc-panel-detail">يبحث الوسيط عن العقارات المتاحة، ويتحقق من وضعها القانوني، ويقيّم مدى ملاءمتها لاحتياجات العملاء.</p>
+          <div class="ekb-disc-controls">
+            <button type="button" class="ekb-disc-btn ekb-disc-prev" disabled>السابقة</button>
+            <button type="button" class="ekb-disc-btn ekb-disc-next">المرحلة التالية</button>
+          </div>
+        </div>
+        <p class="ekb-disc-hint">اختر أي مرحلة من المراحل لاستكشافها</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ekb-disc-closing">
+    <div class="ekb-disc-inner">
+      <div class="ekb-disc-divider ekb-disc-reveal" aria-hidden="true">
+        <svg class="ekb-disc-ornament" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 7l5 5-5 5-5-5z"/></svg>
+      </div>
+      <h3 class="ekb-disc-closing-title ekb-disc-reveal">المعرفة هي أول استثمار في مستقبلك العقاري.</h3>
+      <p class="ekb-disc-closing-text ekb-disc-reveal">ابدأ بفهم المجال، واكتسب المهارات التي تساعدك على خوض تجربتك الأولى في الوساطة العقارية.</p>
+      <p class="ekb-disc-signature ekb-disc-reveal">أكاديمية الخبير — خطوتك الأولى نحو الاحتراف</p>
+    </div>
+  </div>
+</section>
+
+    <!-- Block 9 — FAQ -->
+    <div class="block block-faq">
+      <div class="block-inner">
+        <h2 class="reveal">أسئلة شائعة</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>كيف سأستلم الطلب؟</span>
+              <span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">يتم التوصيل عبر شركة توصيل خاصة إلى باب منزلك في جميع ولايات الجزائر. مدة التوصيل من 3
+              إلى 7 أيام عمل حسب منطقتك.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>هل يمكن الدفع عند الاستلام؟</span>
+              <span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">نعم، الدفع عند الاستلام هو المتاح. تدفع الثمن كاملاً عند استلام حقيبتك — ولا تدفع أي شيء
+              مسبقاً.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>هل تناسبني الحقيبة إذا كنت مبتدئاً؟</span>
+              <span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">بالتأكيد، الحقيبة صُمّمت خصيصاً للمبتدئين. كل شيء مُفسّر بعبارة واضحة مع أمثلة واقعية من
+              السوق العقاري الجزائري. لا تحتاج أي خلفية قانونية مسبقة.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>هل هناك ضمان على المنتج؟</span>
+              <span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">بالطبع، جميع منتجاتنا مضمونة. إذا وصل المنتج تالفاً أو به عيب صناعي، سنستبدله فوراً بدون
+              أي تكلفة إضافية.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 10 — Final CTA -->
+    <div class="block block-cta">
+      <div class="block-inner reveal">
+        <h2>ابدأ رحلتك نحو صفقتك العقارية الآمنة اليوم</h2>
+        <div class="urgency">⚡ الكمية محدودة — اغتنم الفرصة الآن</div>
+        <a href="#order-form" class="cta-btn">اطلب الآن</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== Global Floating CTA ===== -->
+  <a href="#order-form" class="global-cta" id="globalCta" aria-hidden="true">
+    <span class="cta-inner">
+      <span class="g-icon">🛒</span>
+      <span>اطلب الآن</span>
+    </span>
+  </a>
+
+  <!-- ===== Full-screen order confirmation overlay ===== -->
+  <div class="confirmation-overlay" id="confirmationOverlay">
+    <div class="conf-inner">
+      <div class="conf-check-wrap">
+        <div class="conf-glow"></div>
+        <span class="conf-check">✅</span>
+      </div>
+      <h2 class="conf-heading">تم تأكيد طلبك بنجاح!</h2>
+      <p class="conf-body">سيتم الاتصال بك قريباً على الرقم المدخل لتأكيد العنوان والتوصيل.</p>
+      <hr class="conf-divider">
+      <p class="conf-footer">شكراً لثقتك في أكاديمية الخبير 🏅</p>
+      <span class="conf-reload" onclick="location.reload()">العودة للصفحة الرئيسية</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ 'el-khabir-landing.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "El Khabir Landing",
+  "settings": []
+}
+{% endschema %}
