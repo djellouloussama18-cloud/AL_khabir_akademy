@@ -47,7 +47,7 @@
     --ekb-hero-card: #FFFFFF;
     --ekb-hero-border: #E9E6DF;
     position: relative;
-    padding: 18px 0 56px;
+    padding: 44px 0 56px;
     background: var(--ekb-hero-bg);
     color: var(--ekb-hero-ink);
     text-align: center;
@@ -135,16 +135,16 @@
     letter-spacing: normal;
   }
   .ekb-hero-lead {
-    font-size: clamp(16px, 2vw, 18px);
-    color: var(--ekb-hero-ink);
-    font-weight: 400;
+    font-size: clamp(17px, 1.6vw + 10px, 22px);
+    color: #1C1A16;
+    font-weight: 500;
     line-height: 1.9;
     margin: 0 auto 26px;
-    max-width: 780px;
+    max-width: 860px;
   }
   .ekb-highlight-gold {
-    color: var(--ekb-hero-gold-deep);
-    font-weight: 700;
+    color: #8A6A12;
+    font-weight: 800;
     white-space: nowrap;
     unicode-bidi: isolate;
     border-bottom: 2px solid rgba(138, 100, 28, 0.35);
@@ -288,6 +288,94 @@
     opacity: 1;
     transition: opacity 0.35s ease;
     pointer-events: none;
+  }
+  /* Tap-for-sound overlay shown while the video autoplays muted */
+  .ekb-hero-video-sound {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 2cqw, 12px);
+    padding: 12px;
+    border: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(8, 7, 5, 0.50) 0%, rgba(8, 7, 5, 0.20) 60%, rgba(8, 7, 5, 0.50) 100%);
+    color: #F3E4BC;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ekb-hero-video-frame.ekb-is-playing:not(.ekb-is-sound-on) .ekb-hero-video-sound,
+  .ekb-hero-video-card.ekb-is-playing:not(.ekb-is-sound-on) .ekb-hero-video-sound {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .ekb-hero-video-sound-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(42px, 14cqw, 60px);
+    height: clamp(42px, 14cqw, 60px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #E7C568 0%, #C9A24A 55%, #A57F2C 100%);
+    color: #1E1A10;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 0 6px rgba(201, 162, 74, 0.16);
+  }
+  .ekb-hero-video-sound-icon::before,
+  .ekb-hero-video-sound-icon::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 2px solid rgba(231, 197, 104, 0.6);
+    border-radius: 50%;
+    animation: ekbSoundRing 1.8s ease-out infinite;
+    pointer-events: none;
+  }
+  .ekb-hero-video-sound-icon::after { animation-delay: 0.9s; }
+  @keyframes ekbSoundRing {
+    0% { transform: scale(0.82); opacity: 0.75; }
+    70% { transform: scale(1.35); opacity: 0; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  .ekb-hero-video-sound-icon svg { width: 46%; height: 46%; display: block; }
+  .ekb-hero-video-sound-label {
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 12px;
+    border: 1px solid rgba(201, 162, 74, 0.5);
+    border-radius: 999px;
+    background: rgba(11, 10, 8, 0.78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #F3E4BC;
+    font-size: 12px;
+    font-size: clamp(10px, 2.8cqw, 13px);
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ekb-hero-video-sound:hover .ekb-hero-video-sound-icon {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(201, 162, 74, 0.24);
+  }
+  .ekb-hero-video-sound:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .ekb-hero-video-sound { transition: none; }
+    .ekb-hero-video-sound-icon::before,
+    .ekb-hero-video-sound-icon::after {
+      animation: none;
+      opacity: 0.3;
+      transform: scale(1.05);
+    }
   }
   .ekb-hero-video-play {
     position: absolute;
@@ -479,7 +567,7 @@
   }
 
   @media (max-width: 767px) {
-    .ekb-hero { padding: 12px 0 44px; }
+    .ekb-hero { padding: 30px 0 44px; }
     .ekb-hero-header { min-height: 56px; margin-bottom: 22px; }
     .ekb-hero-header-cta { min-height: 40px; padding: 0 16px; font-size: 13px; }
     .ekb-hero h1 { margin-bottom: 14px; }
@@ -491,17 +579,401 @@
     .ekb-hero-cta,
     .ekb-hero-header-cta { transition: none; }
   }
+
+  /* ===== TOP HEADER: ANNOUNCEMENT + STICKY NAV ===== */
+  .ekb-announce {
+    background: #100F0C;
+    color: #D4AC45;
+    text-align: center;
+    border-bottom: 1px solid rgba(212, 172, 69, 0.28);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+    padding: 8px 16px;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+  }
+
+  .ekb-announce-text {
+    max-width: 1100px;
+  }
+
+  @media (max-width: 640px) {
+    .ekb-announce {
+      font-size: 11.5px;
+      line-height: 1.45;
+      padding: 7px 12px;
+    }
+  }
+
+  .ekb-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    direction: rtl;
+    background: rgba(16, 15, 12, 0.97);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 172, 69, 0.26);
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .ekb-navbar--scrolled {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+    background: rgba(16, 15, 12, 0.99);
+  }
+
+  .ekb-navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    transition: min-height 0.28s ease;
+  }
+
+  .ekb-navbar--scrolled .ekb-navbar-inner {
+    min-height: 64px;
+  }
+
+  .ekb-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #f2e9d8;
+    flex-shrink: 0;
+  }
+
+  .ekb-navbar-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(212, 172, 69, 0.72);
+    padding: 2px;
+    background: #ffffff;
+    flex-shrink: 0;
+    display: block;
+    transition: width 0.28s ease, height 0.28s ease;
+  }
+
+  .ekb-navbar-logo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ekb-navbar--scrolled .ekb-navbar-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ekb-navbar-name {
+    font-family: 'El Messiri', serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    color: #f2e9d8;
+  }
+
+  .ekb-navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ekb-navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    color: #efe7d6;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  .ekb-navbar-link::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    left: 14px;
+    bottom: 7px;
+    height: 2px;
+    border-radius: 2px;
+    background: #D4AC45;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  .ekb-navbar-link:hover,
+  .ekb-navbar-link.is-active {
+    color: #D4AC45;
+  }
+
+  .ekb-navbar-link:hover::after,
+  .ekb-navbar-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .ekb-navbar-link:focus-visible {
+    outline: 2px solid #D4AC45;
+    outline-offset: 3px;
+  }
+
+  .ekb-navbar-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #C9A227;
+    color: #202124;
+    font-family: 'El Messiri', serif;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(201, 162, 39, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .ekb-navbar-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(201, 162, 39, 0.42);
+  }
+
+  .ekb-navbar-cta:active {
+    transform: translateY(0);
+  }
+
+  .ekb-navbar-cta:focus-visible {
+    outline: 3px solid #eecb7a;
+    outline-offset: 3px;
+  }
+
+  .ekb-navbar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(212, 172, 69, 0.45);
+    border-radius: 10px;
+    background: transparent;
+    color: #D4AC45;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ekb-navbar-toggle:focus-visible {
+    outline: 2px solid #D4AC45;
+    outline-offset: 3px;
+  }
+
+  .ekb-navbar-toggle-bars {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 14px;
+  }
+
+  .ekb-navbar-toggle-bars span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+  }
+
+  .ekb-navbar-toggle-bars span:nth-child(1) { top: 0; }
+  .ekb-navbar-toggle-bars span:nth-child(2) { top: 6px; }
+  .ekb-navbar-toggle-bars span:nth-child(3) { top: 12px; }
+
+  .ekb-navbar--open .ekb-navbar-toggle-bars span:nth-child(1) {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+
+  .ekb-navbar--open .ekb-navbar-toggle-bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .ekb-navbar--open .ekb-navbar-toggle-bars span:nth-child(3) {
+    top: 6px;
+    transform: rotate(-45deg);
+  }
+
+  .ekb-navbar-mobile {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(16, 15, 12, 0.99);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 172, 69, 0.3);
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .ekb-navbar--open .ekb-navbar-mobile {
+    display: flex;
+  }
+
+  .ekb-navbar-mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 24px;
+    color: #efe7d6;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border-top: 1px solid rgba(212, 172, 69, 0.14);
+  }
+
+  .ekb-navbar-mobile-link:first-child {
+    border-top: 0;
+  }
+
+  .ekb-navbar-mobile-link:hover,
+  .ekb-navbar-mobile-link.is-active {
+    color: #D4AC45;
+  }
+
+  .ekb-navbar-mobile-link:focus-visible {
+    outline: 2px solid #D4AC45;
+    outline-offset: -3px;
+  }
+
+  .ekb-scroll-target {
+    scroll-margin-top: 90px;
+  }
+
+  @media (max-width: 899px) {
+    .ekb-navbar-inner {
+      min-height: 64px;
+      gap: 10px;
+      padding: 0 16px;
+    }
+
+    .ekb-navbar--scrolled .ekb-navbar-inner {
+      min-height: 60px;
+    }
+
+    .ekb-navbar-links {
+      display: none;
+    }
+
+    .ekb-navbar-toggle {
+      display: inline-flex;
+    }
+
+    .ekb-navbar-name {
+      display: none;
+    }
+
+    .ekb-navbar-cta {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+
+    .ekb-navbar-logo {
+      width: 40px;
+      height: 40px;
+    }
+
+    .ekb-navbar--scrolled .ekb-navbar-logo {
+      width: 36px;
+      height: 36px;
+    }
+
+    .ekb-scroll-target {
+      scroll-margin-top: 76px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .ekb-navbar-cta {
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .ekb-announce {
+      font-size: 11px;
+    }
+  }
 </style>
+
+<!-- ===== ANNOUNCEMENT STRIP ===== -->
+<div class="ekb-announce">
+  <span class="ekb-announce-text">أكاديمية الخبير العقارية — ابدأ رحلتك نحو الاحتراف في عالم الوساطة العقارية</span>
+</div>
+
+<!-- ===== STICKY MAIN NAVIGATION ===== -->
+<header class="ekb-navbar" id="ekbSiteHeader">
+  <div class="ekb-navbar-inner">
+    <a class="ekb-navbar-brand" href="#ekbHeroSection">
+      <span class="ekb-navbar-logo">
+        <img src="https://cdn.shopify.com/s/files/1/1003/7880/4537/files/logo.jpg?v=1784392315" alt="El Khabir Academy" width="46" height="46">
+      </span>
+      <span class="ekb-navbar-name">أكاديمية الخبير</span>
+    </a>
+    <nav class="ekb-navbar-links" id="ekbMainNav" aria-label="التنقل الرئيسي">
+      <a class="ekb-navbar-link" href="#ekbHeroSection" data-nav-top="true">الرئيسية</a>
+      <a class="ekb-navbar-link" href="#ekbJourneySection">ماذا ستتعلم؟</a>
+      <a class="ekb-navbar-link" href="#ekbFeatures">مميزات الأكاديمية</a>
+      <a class="ekb-navbar-link" href="#ekbBookContents">محتوى الدليل</a>
+      <a class="ekb-navbar-link" href="#ekbFaq">الأسئلة الشائعة</a>
+    </nav>
+    <a class="ekb-navbar-cta" href="#ekbOrderForm">اطلب الآن</a>
+    <button class="ekb-navbar-toggle" id="ekbNavToggle" type="button" aria-expanded="false" aria-controls="ekbMobileMenu" aria-label="فتح القائمة">
+      <span class="ekb-navbar-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+  <nav class="ekb-navbar-mobile" id="ekbMobileMenu" aria-label="قائمة التنقل">
+    <a class="ekb-navbar-mobile-link" href="#ekbHeroSection" data-nav-top="true">الرئيسية</a>
+    <a class="ekb-navbar-mobile-link" href="#ekbJourneySection">ماذا ستتعلم؟</a>
+    <a class="ekb-navbar-mobile-link" href="#ekbFeatures">مميزات الأكاديمية</a>
+    <a class="ekb-navbar-mobile-link" href="#ekbBookContents">محتوى الدليل</a>
+    <a class="ekb-navbar-mobile-link" href="#ekbFaq">الأسئلة الشائعة</a>
+  </nav>
+</header>
 
 <section class="ekb-hero" id="ekbHeroSection">
   <div class="ekb-hero-container">
-
-    <header class="ekb-hero-header">
-      <div class="ekb-hero-header-logo">
-        <img src="https://cdn.shopify.com/s/files/1/1003/7880/4537/files/logo.jpg?v=1784392315" alt="El Khabir Academy" width="42" height="42">
-      </div>
-      <a href="#ekbOrderForm" class="ekb-hero-header-cta">اطلب الآن</a>
-    </header>
 
     <div class="ekb-hero-head">
       <h1>راك حاب تدخل مجال الوساطة العقارية، وتحقق أولى صفقاتك وتبني مستقبلك كرجل أو امرأة أعمال؟</h1>
@@ -523,6 +995,12 @@
           <!-- Poster = Streamable thumbnail from the real video. To use a local file, upload it to Shopify Files and replace this URL. -->
           <video id="ekbHeroVideo" class="ekb-hero-video" src="https://api-f.streamable.com/api/v1/videos/xvooq2/mp4#t=0.5" width="720" height="1280" preload="metadata" playsinline aria-label="الفيديو التعريفي" poster="https://cdn-cf-east.streamable.com/image/xvooq2.jpg"></video>
           <div class="ekb-hero-video-overlay" aria-hidden="true"></div>
+          <button class="ekb-hero-video-sound" type="button" aria-label="تشغيل الصوت">
+            <span class="ekb-hero-video-sound-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </span>
+            <span class="ekb-hero-video-sound-label">اضغط هنا ليشتغل الصوت</span>
+          </button>
           <span class="ekb-hero-video-pill">شاهد الفيديو التعريفي</span>
           <button class="ekb-hero-video-play" type="button" aria-label="تشغيل الفيديو">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -578,44 +1056,312 @@
 
     var heroCta = document.getElementById('ekbHeroCta');
     if (heroCta) heroCta.addEventListener('click', ekbGoForm);
-    var headerCta = hero.querySelector('.ekb-hero-header-cta');
-    if (headerCta) headerCta.addEventListener('click', ekbGoForm);
+    var navCta = document.querySelector('.ekb-navbar-cta');
+    if (navCta) navCta.addEventListener('click', ekbGoForm);
 
-    var frame = hero.querySelector('.ekb-hero-video-frame');
-    if (frame) {
-      var video = frame.querySelector('video');
+    var ekbBookPreviewTracked = false;
+
+    function ekbEachVideo(cb) {
+      Array.prototype.slice.call(document.querySelectorAll('.ekb-hero-video-frame')).forEach(function (frame) {
+        var video = frame.querySelector('video');
+        if (video && !frame.classList.contains('ekb-is-soon')) cb(frame, video);
+      });
+    }
+    function ekbSyncMute(frame, video) {
+      var muteBtn = frame.querySelector('.ekb-hero-video-mute');
+      if (!muteBtn) return;
+      muteBtn.classList.toggle('is-muted', video.muted);
+      muteBtn.setAttribute('aria-pressed', video.muted ? 'true' : 'false');
+      muteBtn.setAttribute('aria-label', video.muted ? 'تشغيل صوت الفيديو' : 'كتم صوت الفيديو');
+    }
+    function ekbSetMuted(frame, video) {
+      video.muted = true;
+      video.loop = true;
+      frame.classList.remove('ekb-is-sound-on');
+      ekbSyncMute(frame, video);
+    }
+    function ekbPauseOthers(current) {
+      ekbEachVideo(function (frame, video) { if (video !== current && !video.paused) video.pause(); });
+    }
+    function ekbSafePlay(frame, video) {
+      video.preload = 'auto';
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    function ekbMarkPlaying(frame) {
+      frame.classList.add('ekb-is-playing');
       var playBtn = frame.querySelector('.ekb-hero-video-play');
-      if (video && playBtn) {
-        var startVideo = function() {
-          frame.classList.add('ekb-is-playing');
-          playBtn.setAttribute('aria-hidden', 'true');
-          video.controls = true;
-          video.muted = false;
-          var p = video.play();
-          if (p && typeof p.catch === 'function') { p.catch(function() {}); }
-        };
-        playBtn.addEventListener('click', startVideo);
-        video.addEventListener('play', function() {
-          frame.classList.add('ekb-is-playing');
-          playBtn.setAttribute('aria-hidden', 'true');
-        });
+      if (playBtn) playBtn.setAttribute('aria-hidden', 'true');
+    }
+    function ekbTrackBookPreview() {
+      if (ekbBookPreviewTracked) return;
+      ekbBookPreviewTracked = true;
+      if (typeof fbq === 'function') { try { fbq('trackCustom', 'WatchBookPreview'); } catch (e) {} }
+    }
+    function ekbSetSound(frame, video) {
+      ekbEachVideo(function (otherFrame, otherVideo) {
+        if (otherVideo !== video) ekbSetMuted(otherFrame, otherVideo);
+      });
+      try { video.currentTime = 0; } catch (e) {}
+      video.muted = false;
+      video.loop = false;
+      frame.classList.add('ekb-is-sound-on');
+      ekbSyncMute(frame, video);
+      if (video.paused) ekbSafePlay(frame, video);
+    }
+    function ekbEnableUserSound(frame, video) {
+      if (frame.classList.contains('ekb-is-soon')) return;
+      ekbPauseOthers(video);
+      ekbMarkPlaying(frame);
+      video.controls = true;
+      ekbSetSound(frame, video);
+      if (video.id === 'ekbBookPreviewVideo') ekbTrackBookPreview();
+    }
 
+    function initEkbVideoFrames(root) {
+      Array.prototype.slice.call((root || document).querySelectorAll('.ekb-hero-video-frame')).forEach(function (frame) {
+        if (frame.getAttribute('data-ekb-video-init') === '1') return;
+        frame.setAttribute('data-ekb-video-init', '1');
+        var video = frame.querySelector('video');
+        var playBtn = frame.querySelector('.ekb-hero-video-play');
+        if (!video || !playBtn) return;
+        var isBookPreview = video.id === 'ekbBookPreviewVideo';
+        var configuredSrc = isBookPreview ? (window.BOOK_PREVIEW_VIDEO_URL || '') : (video.getAttribute('data-video-src') || video.getAttribute('src') || '');
+        var configuredPoster = isBookPreview ? (window.BOOK_PREVIEW_POSTER_URL || '') : (video.getAttribute('data-poster-src') || video.getAttribute('poster') || '');
+        if (configuredPoster) video.setAttribute('poster', configuredPoster);
+        if (!configuredSrc) {
+          frame.classList.add('ekb-is-soon');
+          playBtn.setAttribute('aria-disabled', 'true');
+          playBtn.setAttribute('tabindex', '-1');
+          video.removeAttribute('src');
+          video.preload = 'none';
+          return;
+        }
+        if (isBookPreview) { video.src = configuredSrc; video.preload = 'none'; }
+        video.muted = true;
+        video.loop = true;
+        ekbSyncMute(frame, video);
+        playBtn.addEventListener('click', function () { ekbEnableUserSound(frame, video); });
+        var soundBtn = frame.querySelector('.ekb-hero-video-sound');
+        if (soundBtn) { soundBtn.addEventListener('click', function () { ekbEnableUserSound(frame, video); }); }
         var muteBtn = frame.querySelector('.ekb-hero-video-mute');
         if (muteBtn) {
-          var syncMute = function() {
-            var muted = video.muted;
-            muteBtn.classList.toggle('is-muted', muted);
-            muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-            muteBtn.setAttribute('aria-label', muted ? 'تشغيل صوت الفيديو' : 'كتم صوت الفيديو');
-          };
-          muteBtn.addEventListener('click', function() {
-            video.muted = !video.muted;
-            syncMute();
+          muteBtn.addEventListener('click', function () {
+            if (video.muted) {
+              ekbPauseOthers(video);
+              video.muted = false;
+              video.loop = false;
+              video.controls = true;
+              frame.classList.add('ekb-is-sound-on');
+              if (isBookPreview) ekbTrackBookPreview();
+              if (video.paused) { ekbMarkPlaying(frame); ekbSafePlay(frame, video); }
+              ekbSyncMute(frame, video);
+            } else {
+              ekbSetMuted(frame, video);
+            }
           });
-          video.addEventListener('volumechange', syncMute);
-          syncMute();
+        }
+        video.addEventListener('volumechange', function () { ekbSyncMute(frame, video); });
+        video.addEventListener('play', function () {
+          ekbPauseOthers(video);
+          ekbMarkPlaying(frame);
+        });
+        video.addEventListener('ended', function () {
+          frame.classList.remove('ekb-is-playing');
+          frame.classList.remove('ekb-is-sound-on');
+          try { video.currentTime = 0; } catch (e) {}
+          video.muted = true;
+          video.loop = true;
+          video.controls = false;
+          ekbSyncMute(frame, video);
+          playBtn.removeAttribute('aria-hidden');
+        });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                if (video.paused && !video.ended) ekbSafePlay(frame, video);
+              } else if (!video.paused) {
+                video.pause();
+              }
+            });
+          }, { threshold: 0.35 }).observe(frame);
+        }
+
+        // Hero (non-preview) video starts muted on load; the observer pauses it off-screen.
+        if (!isBookPreview) ekbSafePlay(frame, video);
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        ekbEachVideo(function (frame, video) {
+          if (!video.paused) { frame.setAttribute('data-ekb-was-playing', '1'); video.pause(); }
+        });
+      } else {
+        ekbEachVideo(function (frame, video) {
+          if (frame.getAttribute('data-ekb-was-playing') === '1') {
+            frame.removeAttribute('data-ekb-was-playing');
+            ekbSetMuted(frame, video);
+            ekbSafePlay(frame, video);
+          }
+        });
+      }
+    });
+
+    window.ekbInitVideoFrames = initEkbVideoFrames;
+    // Run now for hero; book-preview frame may be initialized again after Part 4 sets URLs.
+    initEkbVideoFrames(document);
+    document.addEventListener('DOMContentLoaded', function () { initEkbVideoFrames(document); });
+
+    // Also wire book preview CTA scroll (reuses global order scroll)
+    var previewCta = document.querySelector('.ekb-journey-preview-cta[data-ekb-scroll="order"]');
+    if (previewCta) previewCta.addEventListener('click', ekbGoForm);
+    var previewLink = document.querySelector('.ekb-journey-preview-link[href="#ekbBookPreview"]');
+    if (previewLink) {
+      previewLink.addEventListener('click', function (e) {
+        var target = document.getElementById('ekbBookPreview');
+        if (!target) return;
+        e.preventDefault();
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    function ekbInitHeader() {
+      var navbar = document.getElementById('ekbSiteHeader');
+      if (!navbar) return;
+      var toggle = document.getElementById('ekbNavToggle');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.ekb-navbar-link, .ekb-navbar-mobile-link'));
+      var brand = navbar.querySelector('.ekb-navbar-brand');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Shrink on scroll */
+      var isScrolled = false;
+      function onScrollShrink() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var next = y > 8;
+        if (next !== isScrolled) {
+          isScrolled = next;
+          navbar.classList.toggle('ekb-navbar--scrolled', next);
         }
       }
+      window.addEventListener('scroll', onScrollShrink, { passive: true });
+      onScrollShrink();
+
+      /* Mobile menu */
+      function setOpen(open) {
+        navbar.classList.toggle('ekb-navbar--open', open);
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+        }
+      }
+      function closeMenu(focusToggle) {
+        if (!navbar.classList.contains('ekb-navbar--open')) return;
+        setOpen(false);
+        if (focusToggle && toggle && typeof toggle.focus === 'function') toggle.focus();
+      }
+      if (toggle) {
+        toggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setOpen(!navbar.classList.contains('ekb-navbar--open'));
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Esc') closeMenu(true);
+      });
+      document.addEventListener('click', function (e) {
+        if (navbar.classList.contains('ekb-navbar--open') && !navbar.contains(e.target)) {
+          closeMenu(false);
+        }
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 900) closeMenu(false);
+      });
+
+      /* Scroll targets + active link */
+      var targets = [];
+      navLinks.forEach(function (a) {
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;
+        var el = document.getElementById(href.slice(1));
+        if (el && targets.indexOf(el) === -1) targets.push(el);
+      });
+      targets.sort(function (a, b) {
+        if (a === b) return 0;
+        return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+      });
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      function scrollToHash(hash) {
+        var el = document.getElementById(hash.slice(1));
+        if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+      navLinks.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var href = a.getAttribute('href') || '';
+          if (href.charAt(0) !== '#') return;
+          e.preventDefault();
+          closeMenu(false);
+          if (a.hasAttribute('data-nav-top')) { scrollToTop(); return; }
+          scrollToHash(href);
+        });
+      });
+      if (brand) {
+        brand.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeMenu(false);
+          scrollToTop();
+        });
+      }
+
+      function setActive(id) {
+        navLinks.forEach(function (a) {
+          var on = (a.getAttribute('href') || '') === '#' + id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      function computeActive() {
+        if (!targets.length) return;
+        var probe = (navbar.offsetHeight || 78) + Math.round(window.innerHeight * 0.18);
+        var current = targets[0];
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].getBoundingClientRect().top - probe <= 0) current = targets[i];
+          else break;
+        }
+        var doc = document.documentElement;
+        var y = window.pageYOffset || doc.scrollTop || 0;
+        if (y + window.innerHeight >= doc.scrollHeight - 4) current = targets[targets.length - 1];
+        setActive(current.id);
+      }
+      if ('IntersectionObserver' in window) {
+        var activeObserver = new IntersectionObserver(function () {
+          window.requestAnimationFrame(computeActive);
+        }, { rootMargin: '0px 0px -65% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+        targets.forEach(function (t) { activeObserver.observe(t); });
+      }
+      var activeTick = false;
+      window.addEventListener('scroll', function () {
+        if (activeTick) return;
+        activeTick = true;
+        window.requestAnimationFrame(function () { activeTick = false; computeActive(); });
+      }, { passive: true });
+      window.addEventListener('resize', computeActive);
+      computeActive();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', ekbInitHeader);
+    } else {
+      ekbInitHeader();
     }
   })();
 </script>
@@ -1416,6 +2162,15 @@
         console.error('فشل إرسال حدث التتبع (' + eventName + '):', err);
       });
     }
+
+    // ---- Inside-the-book preview video ----
+    // ضع رابط الفيديو النهائي هنا (mp4). اتركه فارغًا '' لإظهار حالة "الفيديو قريبًا".
+    var BOOK_PREVIEW_VIDEO_URL = '';
+    // ضع رابط صورة البوستر هنا (jpg/png). اتركه فارغًا '' لاستخدام خلفية داكنة.
+    var BOOK_PREVIEW_POSTER_URL = '';
+    window.BOOK_PREVIEW_VIDEO_URL = BOOK_PREVIEW_VIDEO_URL;
+    window.BOOK_PREVIEW_POSTER_URL = BOOK_PREVIEW_POSTER_URL;
+    if (typeof window.ekbInitVideoFrames === 'function') { window.ekbInitVideoFrames(document); }
 
     // ---- PRICE CONFIG (عدّل الأسعار من هنا فقط) ----
     var BASE_PRICE = 3900;   // باقة الكتاب
@@ -4292,6 +5047,7 @@
   display: grid;
   gap: 10px;
   margin-top: 22px;
+  margin-bottom: 0;
 }
 .ekb-support-benefit {
   display: flex;
@@ -4325,7 +5081,7 @@
   color: var(--ekb-sup-gold-soft);
 }
 .ekb-support-benefit-icon svg { width: 19px; height: 19px; display: block; }
-.ekb-support-benefit-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ekb-support-benefit-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-top: 2px; }
 .ekb-support-benefit-title {
   font-family: 'El Messiri', serif;
   font-weight: 700;
@@ -4344,7 +5100,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 22px;
+  margin-top: 24px;
   padding: 10px 15px;
   border: 1px solid rgba(201, 162, 74, 0.38);
   border-radius: 11px;
@@ -4470,16 +5226,19 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px 10px;
+  gap: 8px;
+  padding: 12px 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
   background:
     radial-gradient(110px 110px at 88% 8%, rgba(201, 162, 74, 0.07), transparent 65%),
     radial-gradient(140px 140px at 8% 82%, rgba(90, 125, 165, 0.09), transparent 65%),
     #0E1621;
 }
+.ekb-support-chat-body::-webkit-scrollbar { display: none; }
 .ekb-support-msg {
-  max-width: 84%;
-  padding: 8px 10px 9px;
+  max-width: 86%;
+  padding: 7px 9px 8px;
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 13px;
 }
@@ -4507,8 +5266,8 @@
 .ekb-support-msg--member .ekb-support-msg-sender { color: #7fa2c0; }
 .ekb-support-msg-text {
   font-family: 'Tajawal', sans-serif;
-  font-size: 11.5px;
-  line-height: 1.65;
+  font-size: 11px;
+  line-height: 1.6;
   color: #eef2f6;
 }
 .ekb-support-chat-input {
@@ -5047,7 +5806,16 @@
     background-clip: text;
     color: transparent;
     text-align: center;
-    margin: 0 0 28px;
+    margin: 0 0 14px;
+  }
+  .ekb-faq-intro {
+    max-width: 640px;
+    margin: 0 auto 28px;
+    text-align: center;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #e9d9ad;
   }
   .ekb-faq-list { max-width: 640px; margin: 0 auto; }
   .ekb-faq-item {
@@ -5060,30 +5828,50 @@
     overflow: hidden;
   }
   .ekb-faq-q {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+    width: 100%;
     padding: 16px 18px;
     cursor: pointer;
     font-family: 'El Messiri', serif;
     font-weight: 600;
     font-size: 15px;
+    line-height: 1.7;
     color: #f2e9d8;
+    text-align: right;
+    background: transparent;
+    border: 0;
     transition: background 0.3s;
     user-select: none;
   }
+  .ekb-faq-q-text { flex: 1; min-width: 0; }
   .ekb-faq-q:hover { background: rgba(201,162,39,0.06); }
-  .ekb-faq-q .ekb-faq-arrow { font-size: 12px; color: #eecb7a; transition: transform 0.3s; }
+  .ekb-faq-q .ekb-faq-arrow { flex: none; margin-top: 4px; font-size: 12px; color: #eecb7a; transition: transform 0.3s; }
   .ekb-faq-item.ekb-faq-open .ekb-faq-arrow { transform: rotate(180deg); }
   .ekb-faq-a {
+    display: block;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.35s ease, padding 0.35s ease;
+    transition: max-height 0.35s ease;
     padding: 0 18px;
     font-family: 'Tajawal', sans-serif;
     font-size: 14px;
     color: #e9d9ad;
-    line-height: 1.7;
+    line-height: 1.8;
   }
-  .ekb-faq-item.ekb-faq-open .ekb-faq-a { max-height: 300px; padding: 0 18px 16px; }
+  .ekb-faq-a-inner { display: block; padding: 0 0 16px; }
+  .ekb-faq-a-inner p { margin: 0; }
+  .ekb-faq-a-inner p + .ekb-faq-pkgs { margin-top: 10px; }
+  .ekb-faq-pkgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .ekb-faq-pkgs li { position: relative; padding-right: 16px; line-height: 1.85; }
+  .ekb-faq-pkgs li::before { content: ""; position: absolute; right: 0; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: #c9a227; box-shadow: 0 0 0 3px rgba(201,162,39,0.12); }
+  .ekb-faq-pkgs strong { color: #eecb7a; font-weight: 700; }
+  .ekb-faq-item.ekb-faq-open .ekb-faq-a { max-height: 1500px; }
+  @media (prefers-reduced-motion: reduce) {
+    .ekb-faq-a,
+    .ekb-faq-q .ekb-faq-arrow {
+      transition: none;
+    }
+  }
 
   .ekb-cta-section { position: relative; text-align: center; padding: 30px 20px 120px; direction: rtl; }
   .ekb-cta-section h2 {
@@ -5362,6 +6150,37 @@
     color: var(--ekj-gold);
   }
 
+  /* --- Part 2.5: inside-the-book preview --- */
+  .ekb-journey-preview { margin: 0 auto clamp(40px, 7vw, 64px); }
+  .ekb-journey-preview-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(22px, 4vw, 44px); align-items: center; }
+  .ekb-journey-preview-media { min-width: 0; }
+  .ekb-journey-preview-card { max-width: 100%; aspect-ratio: var(--ekb-preview-ratio, 16 / 9); border-color: rgba(201, 162, 74, 0.38); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36), 0 0 28px rgba(201, 162, 74, 0.18); }
+  .ekb-journey-preview-frame { background: #0B0A08; }
+  .ekb-journey-preview-frame video { object-position: 50% 50%; }
+  .ekb-journey-preview-badge { position: absolute; top: 12px; right: 12px; z-index: 3; display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid rgba(201, 162, 74, 0.32); border-radius: 999px; background: rgba(11, 10, 8, 0.68); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #EBD5A0; font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 12px; line-height: 1.2; pointer-events: none; }
+  .ekb-journey-preview-soon { position: absolute; inset: 0; z-index: 2; display: none; align-items: flex-end; justify-content: center; padding: 18px; background: radial-gradient(ellipse at 50% 35%, rgba(201, 162, 74, 0.18), transparent 58%), linear-gradient(180deg, rgba(11, 10, 8, 0.18) 0%, rgba(11, 10, 8, 0.62) 100%); pointer-events: none; }
+  .ekb-journey-preview-soon-label { padding: 8px 14px; border: 1px solid rgba(201, 162, 74, 0.28); border-radius: 999px; background: rgba(11, 10, 8, 0.72); color: #EBD5A0; font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.2; }
+  .ekb-journey-preview-frame.ekb-is-soon .ekb-journey-preview-soon { display: flex; }
+  .ekb-journey-preview-frame.ekb-is-soon .ekb-hero-video-play { opacity: 0.72; filter: grayscale(0.15) saturate(0.7); cursor: default; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 8px rgba(201, 162, 39, 0.10); }
+  .ekb-journey-preview-frame.ekb-is-soon .ekb-hero-video-play::after { animation: none; opacity: 0.35; }
+  .ekb-journey-preview-frame.ekb-is-soon .ekb-hero-video-mute { display: none; }
+  .ekb-journey-preview-copy { min-width: 0; }
+  .ekb-journey-preview-eyebrow { display: inline-block; margin-bottom: 10px; color: #EBD5A0; font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 700; }
+  .ekb-journey-preview-title { margin: 0 0 12px; font-family: 'El Messiri', 'Tajawal', sans-serif; font-weight: 700; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.35; color: #EBD5A0; text-wrap: balance; }
+  .ekb-journey-preview-subtitle { margin: 0 0 22px; font-size: clamp(15px, 1.9vw, 17px); line-height: 1.9; color: #BDB5A7; max-width: 520px; }
+  .ekb-journey-preview-list { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .ekb-journey-preview-list li { display: flex; align-items: flex-start; gap: 12px; color: #F4EBDD; font-size: 15px; line-height: 1.85; }
+  .ekb-journey-preview-check { width: 28px; height: 28px; flex: 0 0 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(201, 162, 74, 0.32); background: rgba(201, 162, 74, 0.10); color: #EBD5A0; margin-top: 2px; }
+  .ekb-journey-preview-check svg { width: 15px; height: 15px; }
+  .ekb-journey-preview-cta { --ekb-hero-gold: #C9A227; --ekb-hero-gold-deep: #8a641c; width: auto; min-width: 220px; max-width: 100%; min-height: 52px; margin: 0; }
+  .ekb-journey-preview-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; align-self: flex-start; color: #EBD5A0; font-family: 'Tajawal', sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(201, 162, 74, 0.35); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
+  .ekb-journey-preview-link:hover { color: #F6E7C3; border-color: rgba(235, 213, 160, 0.7); }
+  .ekb-journey-preview-link:focus-visible { outline: 3px solid #C9A24A; outline-offset: 3px; border-radius: 4px; }
+  .ekb-journey-preview-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  @media (max-width: 900px) { .ekb-journey-preview-layout { grid-template-columns: 1fr; gap: 22px; } .ekb-journey-preview-media { order: 1; } .ekb-journey-preview-copy { order: 2; } .ekb-journey-preview-subtitle { max-width: none; } }
+  @media (max-width: 520px) { .ekb-journey-preview-cta { width: 100%; } .ekb-journey-preview-badge { font-size: 11px; padding: 5px 10px; } }
+  @media (prefers-reduced-motion: reduce) { .ekb-journey-preview-frame.ekb-is-soon .ekb-hero-video-play::after { animation: none; } }
+
   @media (max-width: 860px) {
     .ekb-journey-cards {
       gap: 14px;
@@ -5420,7 +6239,7 @@
 
 <section class="ekb-master-dark" id="ekbMasterDark">
   <!-- ===== JOURNEY SECTION ===== -->
-  <section class="ekb-journey-section" id="ekbJourneySection" aria-labelledby="ekbJourneyTitle">
+  <section class="ekb-journey-section ekb-scroll-target" id="ekbJourneySection" aria-labelledby="ekbJourneyTitle">
     <div class="ekb-journey-container">
 
       <!-- Part 1 — Intro -->
@@ -5443,6 +6262,10 @@
           <span class="ekb-journey-badge">مشترك بين الباقات</span>
           <h3 class="ekb-journey-card-title">كتاب دليل أول صفقة عقارية</h3>
           <p class="ekb-journey-card-text">كتاب مطبوع من 150 صفحة، يلخص 5 سنوات من الخبرة ويقدم خطوات عملية لدخول مجال الوساطة العقارية.</p>
+            <a class="ekb-journey-preview-link" href="#ekbBookPreview" aria-label="شاهد داخل الكتاب">
+              <span>شاهد داخل الكتاب</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
         </li>
 
         <li class="ekb-journey-card ekb-reveal">
@@ -5471,6 +6294,60 @@
           <p class="ekb-journey-card-text">إمكانية الحصول على عقارات جاهزة للتسويق، والتعاون في تسويقها والاستفادة من العمولة وفق شروط التعاون.</p>
         </li>
       </ol>
+
+      <!-- Part 2.5 — Inside the book video -->
+      <div class="ekb-journey-preview ekb-reveal" id="ekbBookPreview">
+        <div class="ekb-journey-preview-layout">
+          <div class="ekb-journey-preview-media">
+            <div class="ekb-hero-video-card ekb-journey-preview-card">
+              <div class="ekb-hero-video-frame ekb-journey-preview-frame" style="--ekb-preview-ratio: 16 / 9;">
+                <video id="ekbBookPreviewVideo" class="ekb-hero-video" data-video-src="" data-poster-src="" width="1280" height="720" preload="none" playsinline aria-label="فيديو معاينة داخل الكتاب" title="فيديو معاينة داخل الكتاب"></video>
+                <div class="ekb-hero-video-overlay" aria-hidden="true"></div>
+                <button class="ekb-hero-video-sound" type="button" aria-label="تشغيل الصوت">
+                  <span class="ekb-hero-video-sound-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </span>
+                  <span class="ekb-hero-video-sound-label">اضغط هنا ليشتغل الصوت</span>
+                </button>
+                <span class="ekb-journey-preview-badge">نظرة داخل الكتاب</span>
+                <button class="ekb-hero-video-play" type="button" aria-label="تشغيل الفيديو">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button class="ekb-hero-video-mute" type="button" aria-label="كتم صوت الفيديو" aria-pressed="false">
+                  <svg class="ekb-hero-video-mute-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <svg class="ekb-hero-video-mute-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <div class="ekb-journey-preview-soon" aria-hidden="true">
+                  <span class="ekb-journey-preview-soon-label">الفيديو قريبًا</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ekb-journey-preview-copy">
+            <span class="ekb-journey-preview-eyebrow">نظرة سريعة قبل الطلب</span>
+            <h3 class="ekb-journey-preview-title">ماذا يوجد داخل الكتاب؟</h3>
+            <p class="ekb-journey-preview-subtitle">تصفّح الكتاب معنا لحظة بلحظة قبل أن تطلبه.</p>
+            <ul class="ekb-journey-preview-list">
+              <li>
+                <span class="ekb-journey-preview-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span>كتاب مطبوع من 150 صفحة يلخص 5 سنوات من الخبرة في الوساطة العقارية.</span>
+              </li>
+              <li>
+                <span class="ekb-journey-preview-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span>خطوات عملية واضحة تساعدك على دخول مجال الوساطة العقارية بثقة.</span>
+              </li>
+              <li>
+                <span class="ekb-journey-preview-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span>محتوى تعليمي مرتب تبدأ به من الأساس حتى أول صفقة.</span>
+              </li>
+            </ul>
+            <a href="#ekbOrderForm" class="ekb-hero-cta ekb-journey-preview-cta" data-ekb-scroll="order" aria-label="اطلب كتابك الآن">
+              <svg class="ekb-hero-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>اطلب كتابك الآن</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <!-- Part 3 — Divider marketing statement -->
       <div class="ekb-journey-divider ekb-reveal">
@@ -5597,7 +6474,7 @@
       </div>
     </div>
 
-    <div class="ekb-block2">
+    <div class="ekb-block2 ekb-scroll-target" id="ekbFeatures">
       <div class="ekb-block2-inner">
         <h2 class="ekb-reveal2">لماذا هذا المنتج مختلف؟</h2>
         <div class="ekb-features-grid">
@@ -5702,7 +6579,7 @@
     </section>
 
     <!-- Block 3 — Book Contents -->
-    <div class="ekb-block2 ekb-book-contents">
+    <div class="ekb-block2 ekb-book-contents ekb-scroll-target" id="ekbBookContents">
       <div class="ekb-block2-inner ekb-reveal2">
         <h2 class="ekb-book-contents-title">ماذا ستجد داخل كتاب أول صفقة عقارية؟</h2>
         <div class="ekb-book-contents-grid">
@@ -5781,15 +6658,15 @@
                   <div class="ekb-support-chat-body">
                     <div class="ekb-support-msg ekb-support-msg--academy">
                       <span class="ekb-support-msg-sender">الأكاديمية</span>
-                      <p class="ekb-support-msg-text">مرحبًا بكم في مجتمع أكاديمية الخبير 👋 هنا تجدون مساحة لطرح الأسئلة ومتابعة المستجدات.</p>
+                      <p class="ekb-support-msg-text">مرحبًا بيك في مجتمع أكاديمية الخبير 👋<br>هنا تقدر تطرح أسئلتك، تشارك تجاربك، وتستفيد من التوجيهات والمستجدات في مجال الوساطة العقارية.</p>
                     </div>
                     <div class="ekb-support-msg ekb-support-msg--member">
                       <span class="ekb-support-msg-sender">عضو</span>
-                      <p class="ekb-support-msg-text">كيف أبدأ أول معاينة لعقار مع عميل؟</p>
+                      <p class="ekb-support-msg-text">السلام عليكم، حبيت نسقسي: كيفاش نقدر نبدأ أول صفقة عقارية؟</p>
                     </div>
                     <div class="ekb-support-msg ekb-support-msg--academy">
                       <span class="ekb-support-msg-sender">الأكاديمية</span>
-                      <p class="ekb-support-msg-text">ابدأ بتجهيز معلومات العقار كاملة، ثم حدّد موعدًا مناسبًا مع العميل، وركّز على عرض العقار بصدق ووضوح.</p>
+                      <p class="ekb-support-msg-text">وعليكم السلام! 👋<br>أول خطوة هي أنك تتعلم كيفاش تبحث عن العقارات المناسبة، وتتواصل مع المالك، وتفهم احتياجات الزبون.<br>ومن بعد تتعلم كيفاش تنظم المعاينة وتتابع الصفقة حتى إتمامها بنجاح.</p>
                     </div>
                   </div>
                   <div class="ekb-support-chat-input">
@@ -5810,7 +6687,7 @@
             <span class="ekb-support-float ekb-support-float--q" aria-hidden="true">?</span>
           </div>
           <p class="ekb-support-caption">* المحادثة المعروضة نموذج توضيحي وليست محادثة حقيقية لأعضاء.</p>
-          <p class="ekb-support-sr">نموذج توضيحي لواجهة دردشة مجتمع الأكاديمية على هاتف؛ المحادثة المعروضة ليست حقيقية.</p>
+          <p class="ekb-support-sr">معاينة شاشة محادثة توضيحية لمجتمع أكاديمية الخبير على تيليجرام.</p>
         </div>
       </div>
       <div class="ekb-support-content ekb-support-reveal">
@@ -5818,8 +6695,8 @@
           <span class="ekb-support-eyebrow">TELEGRAM COMMUNITY</span>
           <span class="ekb-support-label">ميزة إضافية مع الطلب</span>
         </div>
-        <h2 class="ekb-support-title" id="ekbSupportTitle">لست وحدك في رحلتك العقارية.</h2>
-        <p class="ekb-support-lead">انضم إلى مجتمع أكاديمية الخبير عبر Telegram، واستفد من مساحة للتواصل وطرح استفساراتك والحصول على إجابات ومتابعة المستجدات المتعلقة بالمجال العقاري.</p>
+        <h2 class="ekb-support-title" id="ekbSupportTitle">ماكش وحدك في رحلتك نحو الاحتراف العقاري!</h2>
+        <p class="ekb-support-lead">انضم لمجتمع أكاديمية الخبير عبر Telegram، وين تقدر تتواصل معانا، تطرح أسئلتك، وتلقى التوجيهات والإجابات اللي تعاونك تفهم أكثر مجال الوساطة العقارية وتطور مستواك خطوة بخطوة.</p>
         <ol class="ekb-support-benefits">
           <li class="ekb-support-benefit">
             <span class="ekb-support-benefit-num">01</span>
@@ -5827,8 +6704,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.6 9.1a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.6"/><path d="M12 16.8h.01"/></svg>
             </span>
             <span class="ekb-support-benefit-body">
-              <span class="ekb-support-benefit-title">مساحة لطرح استفساراتك</span>
-              <span class="ekb-support-benefit-text">اطرح أسئلتك المتعلقة بالوساطة العقارية.</span>
+              <span class="ekb-support-benefit-title">اسأل بلا تردد</span>
+              <span class="ekb-support-benefit-text">عندك سؤال أو واجهتك صعوبة في المجال؟ اطرح استفسارك واستفد من التوجيه والمساعدة.</span>
             </span>
           </li>
           <li class="ekb-support-benefit">
@@ -5837,8 +6714,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.3 2.3 4.7-5"/></svg>
             </span>
             <span class="ekb-support-benefit-body">
-              <span class="ekb-support-benefit-title">إجابات ومتابعة</span>
-              <span class="ekb-support-benefit-text">استفد من الإجابات والتوجيهات المتعلقة بتساؤلاتك.</span>
+              <span class="ekb-support-benefit-title">إجابات وتوجيهات</span>
+              <span class="ekb-support-benefit-text">ما تبقاش حاير وحدك، تلقى إجابات وتوجيهات تساعدك تطبق واش تعلمت بطريقة صحيحة.</span>
             </span>
           </li>
           <li class="ekb-support-benefit">
@@ -5847,14 +6724,14 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
             </span>
             <span class="ekb-support-benefit-body">
-              <span class="ekb-support-benefit-title">متابعة المستجدات</span>
-              <span class="ekb-support-benefit-text">ابقَ على اطلاع بالمستجدات والتحديثات العقارية.</span>
+              <span class="ekb-support-benefit-title">خليك ديما على اطلاع</span>
+              <span class="ekb-support-benefit-text">تابع آخر المستجدات والتحديثات المتعلقة بمجال العقارات والوساطة العقارية.</span>
             </span>
           </li>
         </ol>
         <p class="ekb-support-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>هذه الميزة مشمولة مع طلبك — دون تكلفة إضافية</span>
+          <span>هذه الميزة مشمولة مع طلبك، دون أي تكلفة إضافية.</span>
         </p>
       </div>
     </div>
@@ -6016,29 +6893,99 @@
     </div>
   </section>
 
-  <div class="ekb-faq-section">
-    <h2 class="ekb-faq-reveal">أسئلة شائعة</h2>
+  <div class="ekb-faq-section ekb-scroll-target" id="ekbFaq">
+    <h2 class="ekb-faq-reveal">الأسئلة الشائعة</h2>
+    <p class="ekb-faq-intro ekb-faq-reveal">عندك تساؤلات قبل ما تطلب؟ جمعنالك أهم الأسئلة والإجابات باش تكون عندك صورة واضحة عن كل ما تقدمه أكاديمية الخبير.</p>
     <div class="ekb-faq-list">
       <div class="ekb-faq-item">
-        <div class="ekb-faq-q"><span>كيف سأستلم الطلب؟</span><span class="ekb-faq-arrow">▾</span></div>
-        <div class="ekb-faq-a">يتم التوصيل عبر شركة توصيل خاصة إلى باب منزلك في جميع ولايات الجزائر. مدة التوصيل من 3 إلى 7 أيام عمل حسب منطقتك.</div>
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-1" aria-expanded="false" aria-controls="ekb-faq-a-1">
+          <span class="ekb-faq-q-text">هل نقدر ندخل مجال الوساطة العقارية حتى لو ما عنديش خبرة؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-1" role="region" aria-labelledby="ekb-faq-q-1">
+          <div class="ekb-faq-a-inner"><p>أكيد! البرنامج موجّه حتى للمبتدئين. من خلال الكتاب والدروس التطبيقية، تتعلم أساسيات الوساطة العقارية، وكيفاش تبدأ من الصفر وتخطو خطواتك الأولى في المجال.</p></div>
+        </div>
       </div>
       <div class="ekb-faq-item">
-        <div class="ekb-faq-q"><span>هل يمكن الدفع عند الاستلام؟</span><span class="ekb-faq-arrow">▾</span></div>
-        <div class="ekb-faq-a">نعم، الدفع عند الاستلام هو المتاح. تدفع الثمن كاملاً عند استلام حقيبتك — ولا تدفع أي شيء مسبقاً.</div>
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-2" aria-expanded="false" aria-controls="ekb-faq-a-2">
+          <span class="ekb-faq-q-text">واش الفرق بين الباقات الثلاثة؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-2" role="region" aria-labelledby="ekb-faq-q-2">
+          <div class="ekb-faq-a-inner"><p>كل باقة مصممة حسب احتياجاتك والمرحلة اللي حاب توصل ليها:</p>
+<ul class="ekb-faq-pkgs">
+<li><strong>باقة الكتاب:</strong> كتاب مطبوع من 150 صفحة، فيه خلاصة 5 سنوات من الخبرة وخطوات عملية لدخول مجال الوساطة العقارية.</li>
+<li><strong>باقة الاحتراف:</strong> الكتاب المطبوع، بالإضافة إلى دورة مسجلة عبر Telegram وفيديوهات تطبيقية تشرح كيفية العمل في المجال.</li>
+<li><strong>باقة الانطلاق العقاري:</strong> الكتاب والدورة المسجلة، بالإضافة إلى توفير عقارات جاهزة للتسويق وإمكانية التعاون معك في تسويقها وفق شروط التعاون.</li>
+</ul></div>
+        </div>
       </div>
       <div class="ekb-faq-item">
-        <div class="ekb-faq-q"><span>هل تناسبني الحقيبة إذا كنت مبتدئاً؟</span><span class="ekb-faq-arrow">▾</span></div>
-        <div class="ekb-faq-a">بالتأكيد، الحقيبة صُمّمت خصيصاً للمبتدئين. كل شيء مُفسّر بعبارة واضحة مع أمثلة واقعية من السوق العقاري الجزائري. لا تحتاج أي خلفية قانونية مسبقة.</div>
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-3" aria-expanded="false" aria-controls="ekb-faq-a-3">
+          <span class="ekb-faq-q-text">كيفاش نقدر نستفيد من الدورة التدريبية؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-3" role="region" aria-labelledby="ekb-faq-q-3">
+          <div class="ekb-faq-a-inner"><p>بعد الاشتراك في إحدى الباقات التي تتضمن الدورة، تستفيد من دروس مسجلة عبر Telegram، تقدر تشاهدها في الوقت اللي يناسبك وترجع ليها كلما احتجت.</p></div>
+        </div>
       </div>
       <div class="ekb-faq-item">
-        <div class="ekb-faq-q"><span>هل هناك ضمان على المنتج؟</span><span class="ekb-faq-arrow">▾</span></div>
-        <div class="ekb-faq-a">بالطبع، جميع منتجاتنا مضمونة. إذا وصل المنتج تالفاً أو به عيب صناعي، سنستبدله فوراً بدون أي تكلفة إضافية.</div>
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-4" aria-expanded="false" aria-controls="ekb-faq-a-4">
+          <span class="ekb-faq-q-text">هل نحتاج إلى رأس مال باش نبدأ الوساطة العقارية؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-4" role="region" aria-labelledby="ekb-faq-q-4">
+          <div class="ekb-faq-a-inner"><p>مش بالضرورة. الوساطة العقارية تعتمد أساسًا على مهارات البحث عن العقارات، التواصل مع المالكين والعملاء، والتفاوض ومتابعة الصفقات. الأهم هو تتعلم الطريقة الصحيحة وتبدأ بالإمكانيات المتاحة عندك.</p></div>
+        </div>
+      </div>
+      <div class="ekb-faq-item">
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-5" aria-expanded="false" aria-controls="ekb-faq-a-5">
+          <span class="ekb-faq-q-text">هل توفرون عقارات جاهزة للعمل عليها؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-5" role="region" aria-labelledby="ekb-faq-q-5">
+          <div class="ekb-faq-a-inner"><p>نعم، هذه الميزة متوفرة ضمن باقة الانطلاق العقاري، وين نوفرولك عقارات جاهزة للتسويق، مع إمكانية التعاون معك في تسويقها وفق شروط التعاون المتفق عليها.</p></div>
+        </div>
+      </div>
+      <div class="ekb-faq-item">
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-6" aria-expanded="false" aria-controls="ekb-faq-a-6">
+          <span class="ekb-faq-q-text">هل نقدر نستفيد من العمولة عند إتمام الصفقة؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-6" role="region" aria-labelledby="ekb-faq-q-6">
+          <div class="ekb-faq-a-inner"><p>نعم، ضمن باقة الانطلاق العقاري، يمكنك الاستفادة من العمولة عند إتمام الصفقة، وذلك وفق شروط التعاون المتفق عليها.</p></div>
+        </div>
+      </div>
+      <div class="ekb-faq-item">
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-7" aria-expanded="false" aria-controls="ekb-faq-a-7">
+          <span class="ekb-faq-q-text">كيفاش يتم توصيل الكتاب؟ وكم تكلفة التوصيل؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-7" role="region" aria-labelledby="ekb-faq-q-7">
+          <div class="ekb-faq-a-inner"><p>يتم توصيل الكتاب إلى مختلف ولايات الجزائر، وتكلفة التوصيل تختلف حسب الولاية. يتم تحديدها حسب عنوان الاستلام.</p></div>
+        </div>
+      </div>
+      <div class="ekb-faq-item">
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-8" aria-expanded="false" aria-controls="ekb-faq-a-8">
+          <span class="ekb-faq-q-text">كيفاش نقدر نطلب الباقة اللي تناسبني؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-8" role="region" aria-labelledby="ekb-faq-q-8">
+          <div class="ekb-faq-a-inner"><p>الأمر بسيط! اختار الباقة المناسبة ليك، عمّر نموذج الطلب بالمعلومات المطلوبة، وفريق أكاديمية الخبير يتواصل معاك لتأكيد طلبك وتوضيح التفاصيل.</p></div>
+        </div>
+      </div>
+      <div class="ekb-faq-item">
+        <div role="button" tabindex="0" class="ekb-faq-q" id="ekb-faq-q-9" aria-expanded="false" aria-controls="ekb-faq-a-9">
+          <span class="ekb-faq-q-text">هل نقدر نبدأ بالكتاب فقط ونطوّر مستواي من بعد؟</span>
+          <span class="ekb-faq-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="ekb-faq-a" id="ekb-faq-a-9" role="region" aria-labelledby="ekb-faq-q-9">
+          <div class="ekb-faq-a-inner"><p>طبعًا! تقدر تبدأ بباقة الكتاب وتتعرف على أساسيات المجال، ومن بعد تختار التكوين والخدمات الإضافية اللي تناسب أهدافك وتطلعاتك.</p></div>
+        </div>
       </div>
     </div>
   </div>
-
-  <div class="ekb-cta-section">
+<div class="ekb-cta-section">
     <div class="ekb-cta-reveal">
       <h2>ابدأ رحلتك نحو صفقتك العقارية الآمنة اليوم</h2>
       <div class="ekb-cta-urgency">⚡ الكمية محدودة — اغتنم الفرصة الآن</div>
@@ -6097,11 +7044,51 @@
     }
 
     master.querySelectorAll('.ekb-faq-q').forEach(function(q) {
-      q.addEventListener('click', function() {
-        var item = q.parentElement;
+      var item = q.parentElement;
+      var answer = item ? item.querySelector('.ekb-faq-a') : null;
+      if (answer) {
+        answer.addEventListener('transitionend', function(e) {
+          if (e.propertyName === 'max-height' && item.classList.contains('ekb-faq-open')) {
+            answer.style.maxHeight = 'none';
+          }
+        });
+      }
+      function toggleFaq() {
+        if (!item) return;
         var isOpen = item.classList.contains('ekb-faq-open');
-        master.querySelectorAll('.ekb-faq-item.ekb-faq-open').forEach(function(el) { el.classList.remove('ekb-faq-open'); });
-        if (!isOpen) item.classList.add('ekb-faq-open');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        master.querySelectorAll('.ekb-faq-item.ekb-faq-open').forEach(function(el) {
+          el.classList.remove('ekb-faq-open');
+          var btn = el.querySelector('.ekb-faq-q');
+          var ans = el.querySelector('.ekb-faq-a');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (ans) {
+            if (!reduce && ans.style.maxHeight === 'none') {
+              ans.style.maxHeight = ans.scrollHeight + 'px';
+              void ans.offsetHeight;
+            }
+            ans.style.maxHeight = '0px';
+          }
+        });
+        if (!isOpen) {
+          item.classList.add('ekb-faq-open');
+          q.setAttribute('aria-expanded', 'true');
+          if (answer) {
+            if (reduce) {
+              answer.style.maxHeight = 'none';
+            } else {
+              var h = answer.scrollHeight;
+              answer.style.maxHeight = (h > 0 ? h : 1500) + 'px';
+            }
+          }
+        }
+      }
+      q.addEventListener('click', toggleFaq);
+      q.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFaq();
+        }
       });
     });
 
